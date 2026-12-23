@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counterterms — UK Contract Review &amp; Studio CRM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#23295E',
+              deep: '#141937',
+              light: '#323A7A'
+            },
+            terracotta: {
+              DEFAULT: '#D26036',
+              hover: '#B84E28',
+              soft: '#FDF2EE',
+              border: '#F0C9BA'
+            },
+            cream: '#F7F5F0',
+            borderSubtle: '#E6E2DA'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #141937;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    /* Custom scrollbar for horizontal tab bar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Strict 3-column side-by-side layout for Studio CRM Workspace */
+    .studio-crm-grid {
+      display: grid;
+      grid-template-columns: 260px 300px minmax(0, 1fr);
+      align-items: stretch;
+      min-height: 700px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F7F5F0]/50">
+
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-white border-b border-borderSubtle">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo + Domain Pill -->
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('landing')" class="flex items-center gap-2.5 focus:outline-none">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <rect width="64" height="64" rx="14" fill="#23295E"/>
+            <path d="M40.5 21.8C38.1 19.6 34.8 18.2 31.1 18.2C23.4 18.2 17.5 24 17.5 31.5C17.5 34.7 18.6 37.6 20.5 39.8L17.4 47.2L25.4 43.9C27.2 44.5 29.1 44.8 31.1 44.8C34.8 44.8 38.1 43.4 40.5 41.2" stroke="#F7F5F0" stroke-width="6.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+            <circle cx="44.5" cy="31.5" r="4.8" fill="#D26036"/>
+          </svg>
+          <span class="font-extrabold text-xl tracking-tight text-navy-deep">counterterms<span class="text-terracotta">.</span></span>
+        </button>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-md border border-borderSubtle bg-cream/60 text-[10px] font-bold tracking-wider uppercase text-navy">
+          counterterms.com
+        </span>
+      </div>
+
+      <!-- Center Segmented Pill Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-cream p-1 rounded-xl border border-borderSubtle">
+        <button id="nav-landing" onclick="navigateTo('landing')" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-navy-deep flex items-center gap-1.5">
+          Landing &amp; Free Scanner
+        </button>
+        <button id="nav-pricing" onclick="navigateTo('pricing')" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-navy-deep flex items-center gap-1.5">
+          Pricing Tiers
+        </button>
+        <button id="nav-studio" onclick="navigateTo('studio')" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-terracotta shadow-sm border border-borderSubtle/60 flex items-center gap-1.5">
+          Studio CRM Workspace <span class="nav-dot w-2 h-2 rounded-full bg-terracotta"></span>
+        </button>
+        <button id="nav-solicitor" onclick="navigateTo('solicitor')" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-navy-deep flex items-center gap-1.5">
+          Solicitor Software Panel <span class="nav-dot hidden w-2 h-2 rounded-full bg-terracotta"></span>
+        </button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3">
+        <span class="hidden lg:inline-flex text-xs font-semibold text-navy">UK Plans</span>
+        <button onclick="navigateTo('solicitor')" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-navy hover:bg-navy-deep text-white transition-all shadow-sm items-center gap-1.5">
+          <i class="fa-solid fa-scale-balanced text-[11px] text-terracotta"></i> Firm Portal
+        </button>
+        <button onclick="navigateTo('studio')" class="px-4 py-2 rounded-xl text-sm font-bold bg-terracotta hover:bg-terracotta-hover text-white transition-all shadow-sm flex items-center gap-1.5">
+          Open Studio CRM <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="md:hidden flex border-t border-borderSubtle bg-white px-2 py-1.5 gap-1">
+      <button onclick="navigateTo('landing')" class="flex-1 py-1.5 text-[11px] font-semibold rounded-lg text-slate-600">Scanner</button>
+      <button onclick="navigateTo('pricing')" class="flex-1 py-1.5 text-[11px] font-semibold rounded-lg text-slate-600">Pricing</button>
+      <button onclick="navigateTo('studio')" class="flex-1 py-1.5 text-[11px] font-semibold rounded-lg text-terracotta bg-terracotta-soft">Studio</button>
+      <button onclick="navigateTo('solicitor')" class="flex-1 py-1.5 text-[11px] font-semibold rounded-lg text-navy bg-cream">Solicitor</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow">
+
+    <!-- ==================== VIEW 1: LANDING & FREE SCANNER ==================== -->
+    <section id="view-landing" class="view-section hidden fade-in">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-10 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terracotta-soft border border-terracotta-border text-navy text-xs font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+          counterterms.com &bull; UK Hosted &bull; Zero-Training AI &bull; SRA-Aligned Handover
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy-deep tracking-tight leading-[1.1] mb-5">
+          Redline any UK contract in 60 seconds before you sign
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10">
+          Instant AI contract review for UK freelancers, agencies, and businesses&mdash;covering tenancy agreements, NDAs, freelance MSAs, and commercial leases with optional discounted handover to a regulated UK solicitor.
+        </p>
+
+        <!-- Interactive Scanner Box -->
+        <div class="max-w-3xl mx-auto bg-white rounded-2xl border-2 border-dashed border-borderSubtle hover:border-terracotta transition-colors p-6 sm:p-8 shadow-sm text-left">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label for="contract-paste" class="text-sm font-bold text-navy-deep flex items-center gap-2">
+              <i class="fa-solid fa-file-arrow-up text-terracotta"></i> Paste contract text or drop a file
+            </label>
+            <button onclick="loadSampleContract()" class="px-3.5 py-1.5 rounded-lg bg-cream hover:bg-slate-200/70 text-navy text-xs font-bold border border-borderSubtle transition-colors">
+              Load Sample Contract (Northstar MSA)
+            </button>
+          </div>
+          <textarea id="contract-paste" rows="5" placeholder="Paste any UK tenancy agreement, NDA, freelance MSA, or commercial clause here..." class="w-full rounded-xl border border-borderSubtle bg-cream/40 p-4 text-sm text-navy-deep placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta transition-all resize-none"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+            <span class="text-xs text-slate-500"><i class="fa-solid fa-shield-halved text-terracotta mr-1.5"></i>UK GDPR encrypted processing &bull; Zero model training</span>
+            <button onclick="runFreeScan()" class="px-6 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-sm font-bold transition-all shadow-sm">
+              Scan Contract Free &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated AI Triage Progress -->
+        <div id="scanning-loader" class="hidden max-w-2xl mx-auto mt-8 bg-white rounded-2xl border border-borderSubtle p-8 shadow-sm text-center">
+          <div class="w-10 h-10 rounded-full border-4 border-cream border-t-terracotta animate-spin mx-auto mb-4"></div>
+          <h3 class="font-bold text-navy-deep text-base">Running AI triage under England &amp; Wales law...</h3>
+          <p class="text-xs text-slate-500 mt-1">Scanning payment terms, indemnity caps, IP transfer, and auto-renewal traps</p>
+        </div>
+      </div>
+
+      <!-- Scan Result Risk Summary Card -->
+      <div id="scan-results-section" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pb-16 fade-in">
+        <div class="bg-white rounded-2xl border border-borderSubtle shadow-sm p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-borderSubtle">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Free Scan Complete &bull; Master Services Agreement (UK)</p>
+              <h2 class="text-2xl font-extrabold text-navy-deep">Northstar_Creative_MSA_2026.pdf</h2>
+            </div>
+            <div class="px-4 py-2 rounded-full bg-terracotta-soft border border-terracotta-border text-sm font-bold text-terracotta">
+              Risk Score: 78/100
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+            <div class="lg:col-span-2 space-y-3">
+              <div class="rounded-xl border border-borderSubtle p-4 bg-cream/30">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm font-bold text-navy-deep">Clause 4.2 &mdash; Net 90 Payment Terms</span>
+                  <span class="px-2 py-0.5 rounded bg-terracotta-soft text-terracotta text-[10px] font-extrabold">HIGH RISK</span>
+                </div>
+                <p class="text-xs text-slate-600">Client may hold invoices for up to 90 days without late-payment interest. Standard playbook rule: Net 14 Max.</p>
+              </div>
+              <div class="rounded-xl border border-borderSubtle p-4 bg-cream/30">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm font-bold text-navy-deep">Clause 9.1 &mdash; Uncapped Indemnity</span>
+                  <span class="px-2 py-0.5 rounded bg-terracotta-soft text-terracotta text-[10px] font-extrabold">HIGH RISK</span>
+                </div>
+                <p class="text-xs text-slate-600">Unlimited consequential loss liability. Standard UK freelance MSAs cap liability at 1x total fees paid.</p>
+              </div>
+              <div class="rounded-xl border border-borderSubtle p-4 bg-cream/30">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm font-bold text-navy-deep">Clause 6.4 &mdash; Early IP Assignment</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-[10px] font-extrabold">MEDIUM</span>
+                </div>
+                <p class="text-xs text-slate-600">IP transfers upon creation instead of upon full final payment.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-navy-deep text-white p-6 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-lg mb-2">Unlock Full Redlines &amp; CRM</h3>
+                <p class="text-xs text-slate-300 leading-relaxed mb-5">Upgrade to Starter (£8/mo), Studio Pro (£79.99/mo), or book a Solicitor Consult with a 15% partner discount.</p>
+              </div>
+              <div class="space-y-2.5">
+                <button onclick="navigateTo('pricing')" class="w-full py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold transition-colors">
+                  View Pricing Tiers
+                </button>
+                <button onclick="navigateTo('studio')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors">
+                  Open in Studio CRM &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRICING TIERS ==================== -->
+    <section id="view-pricing" class="view-section hidden fade-in">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-flex px-3 py-1 rounded-full bg-terracotta-soft border border-terracotta-border text-terracotta text-xs font-bold mb-3">
+            6-Tier Revenue &amp; Multiplier Model
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-deep tracking-tight mb-3">
+            Simple pricing from one-off scans to law firm licensing
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600">Every paid plan includes discounted fixed-fee reviews with our regulated UK solicitor panel.</p>
+
+          <div class="inline-flex items-center bg-white p-1 rounded-xl border border-borderSubtle shadow-sm mt-6">
+            <button id="bill-monthly" onclick="setBilling('monthly')" class="px-5 py-2 rounded-lg text-xs font-bold bg-navy text-white transition-all">Monthly Billing</button>
+            <button id="bill-annual" onclick="setBilling('annual')" class="px-5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-navy transition-all flex items-center gap-2">
+              Annual Billing <span class="px-2 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold">25% OFF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Free Scan -->
+          <div class="bg-white rounded-2xl border border-borderSubtle p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-bold text-lg text-navy-deep">Free Scan</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">Single contract triage &amp; top risks</p>
+              <p class="text-3xl font-extrabold text-navy-deep mb-5">£0 <span class="text-xs font-medium text-slate-400">/ forever</span></p>
+              <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>1 free contract scan (any type)</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Overall Risk Score (0–100)</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Top 3 highlighted red flags</li>
+              </ul>
+            </div>
+            <button onclick="navigateTo('landing')" class="w-full py-2.5 rounded-xl bg-cream hover:bg-slate-200 text-navy text-xs font-bold transition-colors">Try Free Scan</button>
+          </div>
+
+          <!-- Starter -->
+          <div class="bg-white rounded-2xl border border-borderSubtle p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-bold text-lg text-navy-deep">Starter</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">Unlimited scans for everyday protection</p>
+              <p class="text-3xl font-extrabold text-navy-deep mb-5"><span id="price-starter">£8</span> <span id="period-starter" class="text-xs font-medium text-slate-400">/ mo</span></p>
+              <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Unlimited AI contract scans</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Full clause-by-clause summaries</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>5% solicitor consultation discount</li>
+              </ul>
+            </div>
+            <button onclick="showToast('Starter plan selected')" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-deep text-white text-xs font-bold transition-colors">Choose Starter</button>
+          </div>
+
+          <!-- Pro Bundle -->
+          <div class="bg-white rounded-2xl border border-borderSubtle p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-bold text-lg text-navy-deep">Pro Bundle</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">Redlines &amp; pushback for contractors</p>
+              <p class="text-3xl font-extrabold text-navy-deep mb-5"><span id="price-pro">£19</span> <span id="period-pro" class="text-xs font-medium text-slate-400">/ mo</span></p>
+              <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>.docx Track Changes exports</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Polite / Firm / Walk-Away emails</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>10–15% solicitor discount</li>
+              </ul>
+            </div>
+            <button onclick="showToast('Pro Bundle selected')" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-deep text-white text-xs font-bold transition-colors">Choose Pro Bundle</button>
+          </div>
+
+          <!-- Studio Pro CRM (Highlighted) -->
+          <div class="bg-navy-deep text-white rounded-2xl border-2 border-terracotta p-6 flex flex-col justify-between shadow-lg relative">
+            <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider">Highlighted</span>
+            <div>
+              <h3 class="font-bold text-lg text-white">Studio Pro CRM</h3>
+              <p class="text-xs text-slate-300 mt-1 mb-4">Private legal gateway for agencies</p>
+              <p class="text-3xl font-extrabold text-terracotta mb-5"><span id="price-studio">£79.99</span> <span id="period-studio" class="text-xs font-medium text-slate-300">/ mo</span></p>
+              <ul class="space-y-2 text-xs text-slate-200 mb-6">
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>All-in-one Client Folders &amp; CRM</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Custom Pass/Fail Studio Playbooks</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>20–25% partner solicitor discount</li>
+              </ul>
+            </div>
+            <button onclick="navigateTo('studio')" class="w-full py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold transition-colors">Launch Studio CRM</button>
+          </div>
+
+          <!-- Attorney Software Panel -->
+          <div class="bg-white rounded-2xl border border-navy/20 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-bold text-lg text-navy-deep">Attorney Software Panel</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">B2B intake SaaS for partner law firms</p>
+              <p class="text-3xl font-extrabold text-navy-deep mb-5">£2k–£12k <span class="text-xs font-medium text-slate-400">/ yr</span></p>
+              <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Pre-triaged AI matter briefs</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Built-in anonymised conflict checks</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Direct Studio client referral pipeline</li>
+              </ul>
+            </div>
+            <button onclick="showToast('Law firm panel inquiry sent')" class="w-full py-2.5 rounded-xl bg-cream hover:bg-slate-200 text-navy text-xs font-bold transition-colors">Partner With Us</button>
+          </div>
+
+          <!-- Solicitor Referral Consults -->
+          <div class="bg-terracotta-soft rounded-2xl border border-terracotta-border p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-bold text-lg text-navy-deep">Solicitor Referral Consults</h3>
+              <p class="text-xs text-slate-600 mt-1 mb-4">Severity-priced UK legal verification</p>
+              <p class="text-3xl font-extrabold text-terracotta mb-5">15% Off <span class="text-xs font-medium text-slate-600">partner rate</span></p>
+              <ul class="space-y-2 text-xs text-navy mb-6">
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Priced by contract complexity</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Includes ~£100 platform referral fee</li>
+                <li><i class="fa-solid fa-check text-terracotta mr-2"></i>Regulated England &amp; Wales solicitors</li>
+              </ul>
+            </div>
+            <button onclick="navigateTo('studio'); setWorkspaceTab(4);" class="w-full py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold transition-colors">Book Solicitor Review</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: STUDIO CRM WORKSPACE (DEFAULT ACTIVE) ==================== -->
+    <section id="view-studio" class="view-section fade-in">
+      <div class="max-w-[1440px] mx-auto px-0 sm:px-4 lg:px-6 py-4 sm:py-6">
+        <div class="studio-crm-grid rounded-none sm:rounded-2xl overflow-hidden border border-borderSubtle shadow-sm bg-white overflow-x-auto">
+
+          <!-- LEFT COLUMN: Deep Navy Sidebar (#141937, 260px fixed) -->
+          <aside class="w-[260px] shrink-0 bg-navy-deep text-white flex flex-col justify-between p-5 border-r border-white/10">
+            <div class="space-y-5">
+              <!-- Workspace Header -->
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-navy border border-white/15 flex items-center justify-center font-extrabold text-sm text-white shrink-0">
+                  AC
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-sm text-white truncate">Acme Creative Studio Ltd</h3>
+                  <p class="text-[11px] text-slate-300 flex items-center gap-1.5 mt-0.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta inline-block"></span>
+                    Private Legal Gateway
+                  </p>
+                </div>
+              </div>
+
+              <!-- Active Plan Pill Banner -->
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-navy/90 border border-white/10 text-[11px]">
+                <span class="text-slate-300">Active Plan: <strong class="text-white">Studio Annual</strong></span>
+                <span class="font-bold text-terracotta">25% Off</span>
+              </div>
+
+              <!-- Client Folders -->
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1 mb-2">Client Folders (3)</p>
+                <div id="client-folders-list" class="space-y-1.5">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Playbook Card -->
+            <div class="mt-8 rounded-2xl bg-navy/80 border border-white/10 p-4">
+              <p class="text-xs font-bold text-white mb-2.5">Studio Playbook Rules Active</p>
+              <ul class="space-y-1.5 text-[11px] text-slate-300">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Payment Terms: Net 14 Max</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>Liability Cap: 1x Total Fee</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>IP Transfer: Upon Full Payment</li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- MIDDLE COLUMN: Client Folder Contracts (300px fixed) -->
+          <div class="w-[300px] shrink-0 bg-white border-r border-borderSubtle flex flex-col">
+            <div class="p-5 border-b border-borderSubtle">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta mb-1">Client Folder</p>
+              <h2 id="active-client-name" class="font-extrabold text-lg text-navy-deep">Northstar Retail Ltd</h2>
+              <p id="active-client-meta" class="text-xs text-slate-500 mt-0.5">Retail &amp; E-Commerce &bull; 2 contracts</p>
+            </div>
+            <div id="contract-cards-list" class="p-4 space-y-3 overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Main Detail Pane (1fr flexible) -->
+          <div class="min-w-0 bg-white flex flex-col">
+            <!-- Contract Header -->
+            <div class="px-6 pt-6 pb-0 border-b border-borderSubtle">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+                <div>
+                  <div class="flex items-center gap-2.5 mb-1.5">
+                    <span id="ws-risk-badge" class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-terracotta-soft text-terracotta border border-terracotta-border">HIGH RISK</span>
+                    <span id="ws-type" class="text-xs font-medium text-slate-500">Master Services Agreement (UK)</span>
+                  </div>
+                  <h1 id="ws-title" class="text-2xl font-extrabold text-navy-deep">Q1 Brand Retainer &amp; MSA 2026</h1>
+                </div>
+                <div class="px-4 py-1.5 rounded-full bg-terracotta-soft border border-terracotta-border text-xs font-bold text-terracotta">
+                  Risk Score: <span id="ws-score">78/100</span>
+                </div>
+              </div>
+
+              <!-- Horizontal Tab Bar -->
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3">
+                <button onclick="setWorkspaceTab(1)" id="ws-tab-1" class="ws-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  1. AI Review &amp; Playbook
+                </button>
+                <button onclick="setWorkspaceTab(2)" id="ws-tab-2" class="ws-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  2. Redlines &amp; Counter-Email
+                </button>
+                <button onclick="setWorkspaceTab(3)" id="ws-tab-3" class="ws-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-terracotta-border bg-white text-navy-deep shadow-sm transition-all">
+                  3. Files &amp; Timeline
+                </button>
+                <button onclick="setWorkspaceTab(4)" id="ws-tab-4" class="ws-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all flex items-center gap-1.5">
+                  4. Get Reviewed by My Solicitor
+                  <span class="px-1.5 py-0.5 rounded bg-terracotta-soft text-terracotta text-[10px] font-extrabold">-25%</span>
+                </button>
+                <button onclick="setWorkspaceTab(5)" id="ws-tab-5" class="ws-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all flex items-center gap-1.5">
+                  5. Generate Documents
+                  <span class="px-1.5 py-0.5 rounded bg-navy/10 text-navy text-[10px] font-extrabold">NEW</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tab Content Body -->
+            <div class="p-6 flex-1 overflow-y-auto">
+              <!-- TAB 1: AI Review & Playbook -->
+              <div id="ws-pane-1" class="ws-pane hidden space-y-5 fade-in">
+                <div>
+                  <h3 class="font-bold text-sm text-navy-deep mb-3">Studio Playbook Pass/Fail Breakdown</h3>
+                  <div id="ws-playbook-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-navy-deep mb-3">Flagged Clauses Requiring Attention</h3>
+                  <div id="ws-flagged-clauses" class="space-y-3"></div>
+                </div>
+              </div>
+
+              <!-- TAB 2: Redlines & Counter-Email -->
+              <div id="ws-pane-2" class="ws-pane hidden space-y-5 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep">Suggested Clause Redline (Track Changes)</h3>
+                    <p class="text-xs text-slate-500">Compare original wording with playbook-aligned replacement.</p>
+                  </div>
+                  <button onclick="showToast('Exporting redline .docx with Track Changes...')" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold transition-colors flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-file-arrow-down"></i> Export .docx with Track Changes
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="rounded-2xl border border-terracotta-border bg-terracotta-soft/70 p-4">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta mb-2">Original Client Wording</p>
+                    <p id="ws-redline-old" class="text-xs text-slate-800 leading-relaxed line-through decoration-terracotta/80"></p>
+                  </div>
+                  <div class="rounded-2xl border border-borderSubtle bg-cream/70 p-4">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-navy mb-2">Suggested Replacement (Playbook Aligned)</p>
+                    <p id="ws-redline-new" class="text-xs text-navy-deep leading-relaxed font-medium"></p>
+                  </div>
+                </div>
+                <div class="pt-4 border-t border-borderSubtle">
+                  <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <h3 class="font-bold text-sm text-navy-deep">Ready-to-Send Counter-Email</h3>
+                    <div class="inline-flex rounded-xl bg-cream p-1 border border-borderSubtle">
+                      <button onclick="setEmailTone('polite')" id="tone-polite" class="tone-btn px-3 py-1 rounded-lg text-xs font-bold bg-terracotta text-white transition-all">Polite</button>
+                      <button onclick="setEmailTone('firm')" id="tone-firm" class="tone-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-navy transition-all">Firm</button>
+                      <button onclick="setEmailTone('walkaway')" id="tone-walkaway" class="tone-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-navy transition-all">Walk-Away</button>
+                    </div>
+                  </div>
+                  <div class="bg-cream/50 rounded-2xl border border-borderSubtle p-4">
+                    <pre id="ws-email-body" class="whitespace-pre-wrap font-sans text-xs text-slate-700 leading-relaxed"></pre>
+                  </div>
+                  <div class="flex justify-end mt-3">
+                    <button onclick="copyEmail()" class="px-4 py-2 rounded-xl bg-white hover:bg-cream text-navy border border-borderSubtle text-xs font-bold transition-colors flex items-center gap-2">
+                      <i class="fa-regular fa-copy"></i> Copy Email
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: Files & Timeline (DEFAULT ACTIVE) -->
+              <div id="ws-pane-3" class="ws-pane space-y-6 fade-in">
+                <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 flex items-start gap-3">
+                  <i class="fa-solid fa-circle-exclamation text-[#D97706] mt-0.5 text-base"></i>
+                  <div>
+                    <p class="text-sm font-bold text-[#92400E]">Renewal Reminder Alert</p>
+                    <p id="ws-renewal-text" class="text-xs text-[#B45309] mt-0.5">Auto-renewal opt-out deadline is 15 March 2027 (30-day prior written notice required).</p>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-navy-deep mb-3">Contract Version History &amp; Files</h3>
+                  <div id="ws-files-list" class="space-y-3"></div>
+                </div>
+              </div>
+
+              <!-- TAB 4: Get Reviewed by My Solicitor -->
+              <div id="ws-pane-4" class="ws-pane hidden space-y-5 fade-in">
+                <div class="rounded-2xl bg-navy-deep text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta mb-1">Partner Benefit Applied</p>
+                    <h3 class="font-bold text-xl">Severity-Priced Solicitor Review</h3>
+                    <p class="text-xs text-slate-300 mt-0.5">Regulated England &amp; Wales partner firm &bull; 15% partner discount applied</p>
+                  </div>
+                  <div class="text-left sm:text-right">
+                    <p id="ws-sol-orig" class="text-xs text-slate-400 line-through">£480.00</p>
+                    <p id="ws-sol-price" class="text-3xl font-extrabold text-white">£408.00</p>
+                    <span class="inline-block px-2 py-0.5 rounded bg-terracotta text-white text-[10px] font-bold">15% Discount</span>
+                  </div>
+                </div>
+                <div class="bg-cream/60 rounded-xl border border-borderSubtle p-4">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-navy mb-1.5">Conflict-Check Brief</p>
+                  <p id="ws-sol-brief" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+                <label class="flex items-start gap-3 p-4 rounded-xl border border-borderSubtle bg-white cursor-pointer">
+                  <input type="checkbox" id="gdpr-consent" class="mt-0.5 w-4 h-4 accent-terracotta" />
+                  <span class="text-xs text-slate-600 leading-relaxed">
+                    <strong class="text-navy-deep">UK GDPR Handover Consent:</strong> Authorise Counterterms to share this contract and AI triage brief securely with a partner solicitor.
+                  </span>
+                </label>
+                <button onclick="requestSolicitor()" class="w-full py-3 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white font-bold text-sm transition-colors shadow-sm">
+                  Request Solicitor Review
+                </button>
+                <div id="solicitor-confirmed" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-emerald-800 font-medium">
+                  <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>
+                  Solicitor review requested! A secure conflict-check brief has been dispatched.
+                </div>
+              </div>
+
+              <!-- TAB 5: Generate Documents (Studio Pro CRM) -->
+              <div id="ws-pane-5" class="ws-pane hidden space-y-5 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep">Auto-Filled Document Generator</h3>
+                    <p class="text-xs text-slate-500">Pulls client and contract metadata directly from the active folder.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="copyStudioDoc()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-cream text-navy border border-borderSubtle text-xs font-bold transition-colors flex items-center gap-1.5">
+                      <i class="fa-regular fa-copy"></i> Copy Text
+                    </button>
+                    <button onclick="showToast('Exporting ' + document.getElementById('studio-doc-template').options[document.getElementById('studio-doc-template').selectedIndex].text + ' (.docx)...')" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+                      <i class="fa-solid fa-file-arrow-down"></i> Download / Export .docx
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-cream/60 rounded-2xl border border-borderSubtle p-4">
+                  <div class="md:col-span-2">
+                    <label for="studio-doc-template" class="block text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1.5">Document Template</label>
+                    <select id="studio-doc-template" onchange="renderStudioDocument()" class="w-full rounded-xl border border-borderSubtle bg-white px-3 py-2 text-xs font-semibold text-navy-deep focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta">
+                      <option value="counter-notice">Counter-Notice Letter</option>
+                      <option value="payment-chase">Payment Chase / Late Payment Notice (UK Statutory)</option>
+                      <option value="nda-draft">Mutual NDA Draft (England &amp; Wales)</option>
+                      <option value="variation">Contract Variation / Addendum</option>
+                      <option value="scope-change">Scope Change Agreement</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="studio-doc-ref" class="block text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1.5">Reference / Amount</label>
+                    <input id="studio-doc-ref" type="text" value="£4,200.00 / INV-2026-041" oninput="renderStudioDocument()" class="w-full rounded-xl border border-borderSubtle bg-white px-3 py-2 text-xs font-medium text-navy-deep focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta" />
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-borderSubtle bg-white shadow-inner p-6">
+                  <div class="flex items-center justify-between pb-3 mb-4 border-b border-borderSubtle">
+                    <div>
+                      <p class="text-xs font-extrabold text-navy-deep">Acme Creative Studio Ltd</p>
+                      <p class="text-[11px] text-slate-500">Generated via Counterterms Studio Pro &bull; Auto-filled from client folder</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-cream border border-borderSubtle text-[10px] font-bold text-navy">Live Editable Preview</span>
+                  </div>
+                  <textarea id="studio-doc-preview" rows="13" class="w-full font-sans text-xs text-slate-800 leading-relaxed focus:outline-none resize-y bg-transparent"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SOLICITOR SOFTWARE PANEL (B2B FIRM PORTAL) ==================== -->
+    <section id="view-solicitor" class="view-section hidden fade-in">
+      <div class="max-w-[1440px] mx-auto px-0 sm:px-4 lg:px-6 py-4 sm:py-6">
+        <div class="studio-crm-grid rounded-none sm:rounded-2xl overflow-hidden border border-borderSubtle shadow-sm bg-white overflow-x-auto">
+
+          <!-- LEFT COLUMN: Deep Navy Firm Sidebar (260px fixed) -->
+          <aside class="w-[260px] shrink-0 bg-navy-deep text-white flex flex-col justify-between p-5 border-r border-white/10">
+            <div class="space-y-5">
+              <!-- Firm Identity -->
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-terracotta flex items-center justify-center font-extrabold text-sm text-white shrink-0 shadow-sm">
+                  A&amp;C
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-xs text-white leading-snug">Ashford &amp; Co. Solicitors LLP</h3>
+                  <p class="text-[10px] text-slate-300 flex items-center gap-1.5 mt-0.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+                    SRA Regulated &bull; Panel Partner
+                  </p>
+                </div>
+              </div>
+
+              <!-- Quick KPI Pills -->
+              <div class="grid grid-cols-1 gap-2">
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-navy/90 border border-white/10 text-[11px]">
+                  <span class="text-slate-300">Active Matters</span>
+                  <span class="font-extrabold text-white">8</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-navy/90 border border-white/10 text-[11px]">
+                  <span class="text-slate-300">AI Triage Saved</span>
+                  <span class="font-extrabold text-emerald-400">62%</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-navy/90 border border-white/10 text-[11px]">
+                  <span class="text-slate-300">SLA Due &lt;24h</span>
+                  <span class="font-extrabold text-terracotta">2</span>
+                </div>
+              </div>
+
+              <!-- Quick Solicitor Tools -->
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1 mb-2">Quick Solicitor Tools</p>
+                <div class="grid grid-cols-1 gap-1.5">
+                  <button onclick="openConflictDrawer()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-100 transition-colors">
+                    <span><i class="fa-solid fa-shield-halved mr-2 text-terracotta"></i>Conflict Check Drawer</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+                  </button>
+                  <button onclick="setSolicitorTab(3); focusStatuteSearch();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-100 transition-colors">
+                    <span><i class="fa-solid fa-magnifying-glass mr-2 text-terracotta"></i>Precedent Search</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+                  </button>
+                  <button onclick="setSolicitorTab(7)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-100 transition-colors">
+                    <span><i class="fa-regular fa-note-sticky mr-2 text-terracotta"></i>Attendance Note</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Active Matters Queue Filter -->
+            <!-- Active Matter Status & SRA Summary -->
+            <div class="mt-8 rounded-2xl bg-navy/80 border border-white/10 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-[11px] font-bold text-white">Active Matter Status</p>
+                <span id="sidebar-matter-status" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold uppercase">SRA Clear</span>
+              </div>
+              <ul class="space-y-1.5 text-[10px] text-slate-300">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-scale-balanced text-terracotta"></i>SRA ID: 648291 &bull; DX 104 London</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-lock text-terracotta"></i>UK GDPR Zero-Training Relay</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-user-check text-terracotta"></i>COLP: Sarah Jenkins (Partner)</li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- MIDDLE COLUMN: Incoming & Active Matters Queue (300px fixed) -->
+          <div class="w-[300px] shrink-0 bg-white border-r border-borderSubtle flex flex-col">
+            <div class="p-5 border-b border-borderSubtle">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta mb-1">Firm Intake Queue</p>
+              <h2 class="font-extrabold text-lg text-navy-deep">Referred Matters</h2>
+              <p id="matter-queue-meta" class="text-xs text-slate-500 mt-0.5">Showing 3 matters &bull; Partner Panel</p>
+            </div>
+            <div id="matters-queue-list" class="p-4 space-y-3 overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Matter Detail Workspace (1fr flexible) -->
+          <div class="min-w-0 bg-white flex flex-col">
+            <div class="px-6 pt-6 pb-0 border-b border-borderSubtle">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+                <div>
+                  <div class="flex items-center gap-2.5 mb-1.5">
+                    <span id="sol-severity-badge" class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-terracotta-soft text-terracotta border border-terracotta-border">HIGH RISK</span>
+                    <span id="sol-matter-ref" class="text-xs font-semibold text-slate-500">Ref: ASH/2026/CT-0142 &bull; Master Services Agreement</span>
+                  </div>
+                  <h1 id="sol-matter-title" class="text-2xl font-extrabold text-navy-deep">Northstar Retail Ltd — Q1 Brand Retainer &amp; MSA 2026</h1>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full bg-cream border border-borderSubtle text-xs font-bold text-navy-deep">
+                    Risk Score: <span id="sol-risk-score" class="text-terracotta font-extrabold">78/100</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- 7 Dedicated Solicitor Help Tabs -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3">
+                <button onclick="setSolicitorTab(1)" id="sol-tab-1" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-terracotta-border bg-white text-navy-deep shadow-sm transition-all">
+                  1. Synopsis &amp; Triage
+                </button>
+                <button onclick="setSolicitorTab(2)" id="sol-tab-2" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  2. Chronological Timeline
+                </button>
+                <button onclick="setSolicitorTab(3)" id="sol-tab-3" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  3. UK Statutes &amp; Precedents
+                </button>
+                <button onclick="setSolicitorTab(4)" id="sol-tab-4" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  4. Clause &amp; Redline Library
+                </button>
+                <button onclick="setSolicitorTab(5)" id="sol-tab-5" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  5. Compliance &amp; Conflicts
+                </button>
+                <button onclick="setSolicitorTab(6)" id="sol-tab-6" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all flex items-center gap-1">
+                  6. Letterhead Doc Gen
+                  <span class="px-1.5 py-0.5 rounded bg-navy/10 text-navy text-[9px] font-extrabold">SRA</span>
+                </button>
+                <button onclick="setSolicitorTab(7)" id="sol-tab-7" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  7. File Note &amp; Counsel Brief
+                </button>
+              </div>
+            </div>
+
+            <!-- Matter Tab Content -->
+            <div class="p-6 flex-1 overflow-y-auto">
+              <!-- TAB 1: Synopsis & Triage -->
+              <div id="sol-pane-1" class="sol-pane space-y-5 fade-in">
+                <div class="rounded-2xl bg-cream/60 border border-borderSubtle p-5">
+                  <div class="flex items-center justify-between mb-2">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta">AI Handover Brief &amp; Matter Summary</p>
+                    <span class="text-[10px] font-bold text-navy bg-white px-2.5 py-0.5 rounded-full border border-borderSubtle">Pre-triaged in 42s</span>
+                  </div>
+                  <p id="sol-synopsis-text" class="text-xs sm:text-sm text-navy-deep leading-relaxed"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="rounded-2xl border border-terracotta-border bg-terracotta-soft/50 p-4">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta mb-1">Commercial Exposure</p>
+                    <p id="sol-exposure" class="text-xl font-extrabold text-navy-deep">£48,000+</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">Contract value &amp; flagged risk surface</p>
+                  </div>
+                  <div class="rounded-2xl border border-borderSubtle bg-white p-4">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1">Prep Time Saved</p>
+                    <p id="sol-time-saved" class="text-xl font-extrabold text-emerald-700">2.4 hrs saved</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">Clause diff, chronology &amp; authorities ready</p>
+                  </div>
+                  <div class="rounded-2xl border border-borderSubtle bg-white p-4">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1">Partner SLA Window</p>
+                    <p id="sol-sla" class="text-xl font-extrabold text-navy-deep">24 hrs remaining</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">Fixed-fee review turnaround</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep mb-3">Key Redlines &amp; Risk Flags</h3>
+                    <div id="sol-redflags" class="space-y-2.5"></div>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep mb-3">Solicitor Review Checklist</h3>
+                    <div id="sol-checklist" class="space-y-2 bg-cream/40 rounded-2xl border border-borderSubtle p-4"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: Chronological Timeline -->
+              <div id="sol-pane-2" class="sol-pane hidden space-y-4 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep">Chronological Matter Timeline</h3>
+                    <p class="text-xs text-slate-500">Filter by actor or sort oldest/newest for audit &amp; evidential review.</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <select id="timeline-actor-filter" onchange="renderSolicitorTimeline()" class="rounded-xl border border-borderSubtle bg-white px-3 py-1.5 text-xs font-semibold text-navy-deep">
+                      <option value="all">All Actors</option>
+                      <option value="Client">Client</option>
+                      <option value="Counterterms AI">Counterterms AI</option>
+                      <option value="Solicitor">Solicitor</option>
+                      <option value="System">System</option>
+                    </select>
+                    <button onclick="toggleTimelineSort()" id="timeline-sort-btn" class="px-3 py-1.5 rounded-xl bg-cream hover:bg-slate-200 border border-borderSubtle text-navy text-xs font-bold">
+                      <i class="fa-solid fa-arrow-down-short-wide mr-1"></i>Newest First
+                    </button>
+                    <button onclick="showToast('Chronology exported as court-ready bundle')" class="px-3 py-1.5 rounded-xl bg-navy hover:bg-navy-deep text-white text-xs font-bold">
+                      <i class="fa-solid fa-download mr-1"></i>Export
+                    </button>
+                  </div>
+                </div>
+                <div id="sol-timeline" class="relative pl-6 border-l-2 border-borderSubtle space-y-5 ml-2"></div>
+              </div>
+
+              <!-- TAB 3: UK Statutes & Precedents -->
+              <div id="sol-pane-3" class="sol-pane hidden space-y-4 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep">UK Statutes &amp; Case Precedents</h3>
+                    <p class="text-xs text-slate-500">Search England &amp; Wales authorities and insert directly into your Advice Note.</p>
+                  </div>
+                  <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="statute-search-input" type="text" oninput="renderSolicitorStatutes()" placeholder="Search Act, section, or authority..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-borderSubtle bg-cream/40 text-xs text-navy-deep focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta" />
+                  </div>
+                </div>
+                <div id="sol-statutes" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+              </div>
+
+              <!-- TAB 4: Clause & Redline Library -->
+              <div id="sol-pane-4" class="sol-pane hidden space-y-4 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep">UK-Balanced Clause &amp; Redline Library</h3>
+                    <p class="text-xs text-slate-500">Tested fallback clauses for indemnity, IP, payment terms, and lease repairs.</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-cream p-1 rounded-xl border border-borderSubtle">
+                    <button onclick="setClauseCategory('all')" id="cc-all" class="cc-btn px-3 py-1 rounded-lg text-xs font-bold bg-navy text-white">All</button>
+                    <button onclick="setClauseCategory('Liability')" id="cc-Liability" class="cc-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600">Liability</button>
+                    <button onclick="setClauseCategory('Payment')" id="cc-Payment" class="cc-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600">Payment</button>
+                    <button onclick="setClauseCategory('IP & Lease')" id="cc-IP & Lease" class="cc-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600">IP &amp; Lease</button>
+                  </div>
+                </div>
+                <div id="sol-clause-library" class="space-y-3"></div>
+              </div>
+
+              <!-- TAB 5: Compliance & Conflicts -->
+              <div id="sol-pane-5" class="sol-pane hidden space-y-5 fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                  <div class="rounded-2xl border border-borderSubtle bg-white p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between">
+                      <h3 class="font-bold text-sm text-navy-deep"><i class="fa-solid fa-shield-halved text-terracotta mr-2"></i>SRA Conflict &amp; Entity Screening</h3>
+                      <span id="conflict-status-pill" class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-extrabold border border-amber-200">Pending Log</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Screens counterparty name, parent entity, and opposing directors against firm records before unlocking full client disclosure.</p>
+                    <button onclick="runConflictCheck()" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-deep text-white text-xs font-bold transition-colors">
+                      Run Conflict Check &amp; Log
+                    </button>
+                    <p id="conflict-log-msg" class="hidden text-[11px] text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"></p>
+                  </div>
+
+                  <div class="rounded-2xl border border-borderSubtle bg-cream/50 p-5 space-y-2.5">
+                    <h3 class="font-bold text-sm text-navy-deep mb-2"><i class="fa-solid fa-clipboard-check text-terracotta mr-2"></i>AML / KYC &amp; Undertakings Checklist</h3>
+                    <label class="flex items-center gap-2.5 text-xs text-slate-700 py-1 border-b border-borderSubtle/60 cursor-pointer">
+                      <input type="checkbox" checked class="accent-terracotta" />
+                      <span>Companies House PSC &amp; officer verification completed</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 text-xs text-slate-700 py-1 border-b border-borderSubtle/60 cursor-pointer">
+                      <input type="checkbox" checked class="accent-terracotta" />
+                      <span>UK GDPR anonymised relay &amp; 30-day purge confirmed</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 text-xs text-slate-700 py-1 border-b border-borderSubtle/60 cursor-pointer">
+                      <input type="checkbox" class="accent-terracotta" />
+                      <span>Source-of-funds / PEP screening recorded (if applicable)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 text-xs text-slate-700 py-1 cursor-pointer">
+                      <input type="checkbox" class="accent-terracotta" />
+                      <span>Solicitor undertakings register logged (SRA Rule 1.3)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-borderSubtle bg-white p-5">
+                  <h3 class="font-bold text-sm text-navy-deep mb-2">Professional Indemnity Insurance (PII) &amp; Privilege Notes</h3>
+                  <textarea id="sol-pii-notes" rows="3" class="w-full rounded-xl border border-borderSubtle bg-cream/40 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta">Qualified qualifying insurance active under SRA Minimum Terms &amp; Conditions. Legal professional privilege preserved over advice notes and counsel instructions.</textarea>
+                  <div class="flex justify-end mt-2.5">
+                    <button onclick="showToast('Compliance & PII notes saved to matter file')" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold">Save Compliance Note</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 6: Solicitor Letterhead Doc Gen -->
+              <div id="sol-pane-6" class="sol-pane hidden space-y-5 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex-1 min-w-[240px]">
+                    <label for="sol-doc-template" class="block text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1">Select Formal Legal Template</label>
+                    <select id="sol-doc-template" onchange="renderSolicitorLetter()" class="w-full rounded-xl border border-borderSubtle bg-white px-3 py-2 text-xs font-semibold text-navy-deep focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta">
+                      <option value="advice-note">Formal Advice Note / Report on Contract</option>
+                      <option value="lba">Letter Before Action (Pre-Action Protocol)</option>
+                      <option value="cover-letter">Counter-Redline Cover Letter</option>
+                      <option value="ccl">Client Care &amp; Engagement Letter (CCL)</option>
+                      <option value="undertaking">Solicitor Undertaking Confirmation</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 pt-4">
+                    <button onclick="copySolicitorDoc()" class="px-3 py-2 rounded-xl bg-white hover:bg-cream text-navy border border-borderSubtle text-xs font-bold"><i class="fa-regular fa-copy mr-1"></i> Copy</button>
+                    <button onclick="showToast('Opening A4 Chancery Lane print preview...')" class="px-3 py-2 rounded-xl bg-cream hover:bg-slate-200 text-navy border border-borderSubtle text-xs font-bold"><i class="fa-solid fa-print mr-1"></i> Print Preview</button>
+                    <button onclick="showToast('Exporting formal PDF / DOCX with Ashford & Co. Letterhead...')" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold shadow-sm"><i class="fa-solid fa-file-pdf mr-1"></i> Export PDF / DOCX</button>
+                  </div>
+                </div>
+
+                <!-- Formal Printed Legal Stationery Preview -->
+                <div class="rounded-2xl border-2 border-navy/15 bg-white shadow-md overflow-hidden">
+                  <div class="px-8 py-6 bg-navy-deep text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-terracotta">
+                    <div>
+                      <h2 class="font-extrabold text-xl tracking-tight text-white">Ashford &amp; Co. <span class="font-normal text-slate-300">Solicitors LLP</span></h2>
+                      <p class="text-[11px] text-slate-300 mt-0.5">24 Chancery Lane, London WC2A 1PL &bull; Commercial &amp; Contract Law Practice</p>
+                    </div>
+                    <div class="text-left sm:text-right text-[10px] text-slate-300 leading-relaxed">
+                      <p><strong class="text-white">SRA ID:</strong> 648291 &bull; <strong class="text-white">DX:</strong> 104 London</p>
+                      <p><strong class="text-white">Partner:</strong> Sarah Jenkins &bull; s.jenkins@ashfordlaw.co.uk</p>
+                      <p>T: +44 (0)20 7946 0821</p>
+                    </div>
+                  </div>
+
+                  <div class="p-8 space-y-5 bg-[#FEFEFC]">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] text-slate-600 pb-4 border-b border-borderSubtle">
+                      <div class="space-y-1">
+                        <p><strong class="text-navy-deep">Date:</strong> 23 December 2026</p>
+                        <p><strong class="text-navy-deep">Our Ref:</strong> <span id="letter-our-ref">ASH/2026/CT-0142</span></p>
+                      </div>
+                      <div class="space-y-1 sm:text-right">
+                        <p><strong class="text-navy-deep">Your Ref:</strong> <span id="letter-your-ref">CT-CLIENT-NS01</span></p>
+                        <p><strong class="text-navy-deep">Status:</strong> Privileged &amp; Confidential</p>
+                      </div>
+                    </div>
+
+                    <textarea id="sol-doc-preview" rows="12" class="w-full font-serif text-[13px] text-slate-800 leading-relaxed bg-transparent focus:outline-none resize-y"></textarea>
+
+                    <div class="pt-4 border-t border-borderSubtle/80">
+                      <p class="text-xs text-slate-600 mb-3">Yours faithfully,</p>
+                      <p class="font-serif italic text-xl text-navy-deep">Sarah Jenkins</p>
+                      <p class="text-xs font-bold text-navy-deep mt-1">Sarah Jenkins, Partner (Head of Commercial)</p>
+                      <p class="text-[11px] text-slate-500">Ashford &amp; Co. Solicitors LLP</p>
+                    </div>
+                  </div>
+
+                  <div class="px-8 py-3 bg-cream/80 border-t border-borderSubtle text-[9px] text-slate-500 leading-relaxed">
+                    Ashford &amp; Co. Solicitors LLP is a limited liability partnership registered in England and Wales (No. OC419283). Authorised and regulated by the Solicitors Regulation Authority (SRA ID: 648291). A list of members is available for inspection at 24 Chancery Lane, London WC2A 1PL.
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 7: File Note & Counsel Brief -->
+              <div id="sol-pane-7" class="sol-pane hidden space-y-5 fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                  <div class="lg:col-span-2 rounded-2xl border border-borderSubtle bg-white p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <h3 class="font-bold text-sm text-navy-deep">Structured Attendance / File Note Builder</h3>
+                        <p class="text-xs text-slate-500">Record call notes, advice given, and instructions to Counsel for the firm's matter file.</p>
+                      </div>
+                      <button onclick="saveAttendanceNote()" class="px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold">Save to File</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label class="block text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1">Attendance Type</label>
+                        <select id="fn-type" class="w-full rounded-xl border border-borderSubtle bg-cream/40 px-3 py-2 text-xs font-semibold text-navy-deep">
+                          <option>Client Video Conference</option>
+                          <option>Telephone Attendance</option>
+                          <option>Instructions to Counsel</option>
+                          <option>Document Review Note</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1">Time Units (6-min = 1 unit)</label>
+                        <input id="fn-units" type="number" min="1" max="100" value="6" class="w-full rounded-xl border border-borderSubtle bg-cream/40 px-3 py-2 text-xs font-semibold text-navy-deep" />
+                      </div>
+                    </div>
+                    <textarea id="fn-body" rows="5" placeholder="Summarise attendees, key advice given, agreed next steps, and Counsel questions..." class="w-full rounded-xl border border-borderSubtle bg-cream/40 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta"></textarea>
+                  </div>
+
+                  <div class="rounded-2xl border border-borderSubtle bg-cream/50 p-5 space-y-3">
+                    <h3 class="font-bold text-sm text-navy-deep">Firm Matter Time Log</h3>
+                    <div id="fn-log-list" class="space-y-2.5 text-xs">
+                      <div class="p-3 rounded-xl bg-white border border-borderSubtle">
+                        <p class="font-bold text-navy-deep">Document Review Note</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Reviewed AI redline diff on Cl. 4.2 &amp; Cl. 9.1.</p>
+                        <p class="text-[10px] font-bold text-terracotta mt-1">4 units (24 mins) &bull; S. Jenkins</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONFLICT CHECK SLIDE-OVER DRAWER -->
+  <div id="conflict-drawer" class="hidden fixed inset-0 z-50 bg-navy-deep/50 backdrop-blur-[1px] flex justify-end">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl border-l border-borderSubtle p-6 flex flex-col justify-between fade-in">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-borderSubtle">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta">SRA Quick Drawer</p>
+            <h3 class="font-extrabold text-lg text-navy-deep">Conflict &amp; Party Screening</h3>
+          </div>
+          <button onclick="closeConflictDrawer()" class="w-8 h-8 rounded-lg bg-cream hover:bg-slate-200 text-navy flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-navy-deep mb-1">Client / Instructing Party</label>
+            <input type="text" value="Acme Creative Studio Ltd" class="w-full rounded-xl border border-borderSubtle px-3 py-2 bg-cream/40" />
+          </div>
+          <div>
+            <label class="block font-bold text-navy-deep mb-1">Counterparty / Adverse Entity</label>
+            <input id="drawer-counterparty" type="text" value="Northstar Retail Ltd" class="w-full rounded-xl border border-borderSubtle px-3 py-2 bg-cream/40" />
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <p class="font-bold">No Adverse Conflict Detected</p>
+            <p class="text-[11px] mt-0.5">Checked against Companies House, active retainers, and closed files.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeConflictDrawer()" class="flex-1 py-2.5 rounded-xl bg-cream text-navy text-xs font-bold">Close</button>
+        <button onclick="runConflictCheck(); closeConflictDrawer(); setSolicitorTab(5);" class="flex-1 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold">Log to Matter File</button>
+      </div>
+    </div>
+  </div>
+
+            <!-- Compliance / SRA Quick Status -->
+            <div class="mt-8 rounded-2xl bg-navy/80 border border-white/10 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-[11px] font-bold text-white">SRA Compliance Status</p>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold uppercase">Active</span>
+              </div>
+              <ul class="space-y-1.5 text-[10px] text-slate-300">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-terracotta"></i>SRA ID: 648291 &bull; DX 104 London</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-lock text-terracotta"></i>UK GDPR Zero-Training Relay</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-user-check text-terracotta"></i>COLP: Sarah Jenkins (Partner)</li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- MIDDLE COLUMN: Incoming & Active Matters Queue (300px fixed) -->
+          <div class="w-[300px] shrink-0 bg-white border-r border-borderSubtle flex flex-col">
+            <div class="p-5 border-b border-borderSubtle">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta mb-1">Firm Intake Queue</p>
+              <h2 class="font-extrabold text-lg text-navy-deep">Referred Matters</h2>
+              <p id="matter-queue-meta" class="text-xs text-slate-500 mt-0.5">Showing 3 matters &bull; 15% Partner Rate</p>
+            </div>
+            <div id="matters-queue-list" class="p-4 space-y-3 overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Matter Detail Workspace (1fr flexible) -->
+          <div class="min-w-0 bg-white flex flex-col">
+            <div class="px-6 pt-6 pb-0 border-b border-borderSubtle">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+                <div>
+                  <div class="flex items-center gap-2.5 mb-1.5">
+                    <span id="sol-severity-badge" class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-terracotta-soft text-terracotta border border-terracotta-border">HIGH RISK</span>
+                    <span id="sol-matter-ref" class="text-xs font-semibold text-slate-500">Ref: ASH/2026/CT-0142 &bull; Master Services Agreement</span>
+                  </div>
+                  <h1 id="sol-matter-title" class="text-2xl font-extrabold text-navy-deep">Northstar Retail Ltd — Q1 Brand Retainer &amp; MSA 2026</h1>
+                </div>
+                <div class="text-left sm:text-right">
+                  <div class="px-3.5 py-1.5 rounded-full bg-cream border border-borderSubtle text-xs font-bold text-navy-deep">
+                    Fixed Fee: <span id="sol-matter-fee" class="text-terracotta font-extrabold">£408.00</span> <span class="text-[10px] text-slate-500 line-through ml-1" id="sol-matter-fee-orig">£480</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5 Interactive Tabs -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3">
+                <button onclick="setSolicitorTab(1)" id="sol-tab-1" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-terracotta-border bg-white text-navy-deep shadow-sm transition-all">
+                  1. Synopsis &amp; Triage
+                </button>
+                <button onclick="setSolicitorTab(2)" id="sol-tab-2" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  2. Chronological Timeline
+                </button>
+                <button onclick="setSolicitorTab(3)" id="sol-tab-3" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  3. UK Legal Statutes
+                </button>
+                <button onclick="setSolicitorTab(4)" id="sol-tab-4" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all flex items-center gap-1">
+                  4. Document Generator
+                  <span class="px-1.5 py-0.5 rounded bg-navy/10 text-navy text-[9px] font-extrabold">LETTERHEAD</span>
+                </button>
+                <button onclick="setSolicitorTab(5)" id="sol-tab-5" class="sol-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border border-transparent text-slate-600 hover:text-navy-deep hover:bg-cream transition-all">
+                  5. Tools &amp; Time/Billing
+                </button>
+              </div>
+            </div>
+
+            <!-- Matter Tab Content -->
+            <div class="p-6 flex-1 overflow-y-auto">
+              <!-- SOLICITOR TAB 1: Synopsis & Triage Overview -->
+              <div id="sol-pane-1" class="sol-pane space-y-5 fade-in">
+                <div class="rounded-2xl bg-cream/60 border border-borderSubtle p-5">
+                  <div class="flex items-center justify-between mb-2">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta">Executive AI Case Synopsis</p>
+                    <span class="text-[10px] font-bold text-navy bg-white px-2.5 py-0.5 rounded-full border border-borderSubtle">Pre-triaged in 42s</span>
+                  </div>
+                  <p id="sol-synopsis-text" class="text-xs sm:text-sm text-navy-deep leading-relaxed"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="rounded-2xl border border-terracotta-border bg-terracotta-soft/50 p-4">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta mb-1">Financial Exposure</p>
+                    <p id="sol-exposure" class="text-xl font-extrabold text-navy-deep">£48,000+</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">Annual retainer + uncapped indemnity risk</p>
+                  </div>
+                  <div class="rounded-2xl border border-borderSubtle bg-white p-4">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1">Prep Time Saved (AI)</p>
+                    <p id="sol-time-saved" class="text-xl font-extrabold text-emerald-700">2.4 hrs saved</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">Brief, redline diff &amp; statute tags pre-built</p>
+                  </div>
+                  <div class="rounded-2xl border border-borderSubtle bg-white p-4">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1">SLA Response Target</p>
+                    <p id="sol-sla" class="text-xl font-extrabold text-navy-deep">24 hrs remaining</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">Partner consult window open</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep mb-3">Red-Flag Summary Cards</h3>
+                    <div id="sol-redflags" class="space-y-2.5"></div>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep mb-3">Recommended Solicitor Action Checklist</h3>
+                    <div id="sol-checklist" class="space-y-2 bg-cream/40 rounded-2xl border border-borderSubtle p-4"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SOLICITOR TAB 2: Chronological Timeline -->
+              <div id="sol-pane-2" class="sol-pane hidden space-y-4 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div>
+                    <h3 class="font-bold text-sm text-navy-deep">Chronological Matter Timeline</h3>
+                    <p class="text-xs text-slate-500">Complete audit trail from initial client upload through solicitor handover.</p>
+                  </div>
+                  <button onclick="showToast('Timeline exported as Court-ready CSV / PDF bundle')" class="px-3.5 py-1.5 rounded-xl bg-cream hover:bg-slate-200 border border-borderSubtle text-navy text-xs font-bold">
+                    <i class="fa-solid fa-download mr-1.5"></i>Export Chronology
+                  </button>
+                </div>
+                <div id="sol-timeline" class="relative pl-6 border-l-2 border-borderSubtle space-y-5 ml-2"></div>
+              </div>
+
+              <!-- SOLICITOR TAB 3: UK Legal Statute References -->
+              <div id="sol-pane-3" class="sol-pane hidden space-y-4 fade-in">
+                <div>
+                  <h3 class="font-bold text-sm text-navy-deep">England &amp; Wales Legal Statute References</h3>
+                  <p class="text-xs text-slate-500">Relevant statutory provisions auto-matched to the flagged clauses. Click to insert straight into your Advice Note.</p>
+                </div>
+                <div id="sol-statutes" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+              </div>
+
+              <!-- SOLICITOR TAB 4: Document Generator (Solicitor Letterhead) -->
+              <div id="sol-pane-4" class="sol-pane hidden space-y-5 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex-1 min-w-[240px]">
+                    <label for="sol-doc-template" class="block text-[10px] font-extrabold uppercase tracking-wider text-navy mb-1">Select Formal Legal Template</label>
+                    <select id="sol-doc-template" onchange="renderSolicitorLetter()" class="w-full rounded-xl border border-borderSubtle bg-white px-3 py-2 text-xs font-semibold text-navy-deep focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta">
+                      <option value="advice-note">Formal Advice Note / Report on Contract</option>
+                      <option value="lba">Letter Before Action (Pre-Action Protocol)</option>
+                      <option value="cover-letter">Counter-Redline Cover Letter</option>
+                      <option value="ccl">Conflict Check &amp; Engagement Letter (CCL)</option>
+                      <option value="fee-estimate">Fee Estimate &amp; Scope Notice</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 pt-4">
+                    <button onclick="copySolicitorDoc()" class="px-3 py-2 rounded-xl bg-white hover:bg-cream text-navy border border-borderSubtle text-xs font-bold"><i class="fa-regular fa-copy mr-1"></i> Copy</button>
+                    <button onclick="showToast('Opening formal print preview (A4 Stationery)...')" class="px-3 py-2 rounded-xl bg-cream hover:bg-slate-200 text-navy border border-borderSubtle text-xs font-bold"><i class="fa-solid fa-print mr-1"></i> Print Preview</button>
+                    <button onclick="showToast('Exporting formal PDF / DOCX with Ashford & Co. Letterhead...')" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold shadow-sm"><i class="fa-solid fa-file-pdf mr-1"></i> Export PDF / DOCX</button>
+                  </div>
+                </div>
+
+                <!-- Formal Printed Legal Stationery Preview -->
+                <div class="rounded-2xl border-2 border-navy/15 bg-white shadow-md overflow-hidden">
+                  <!-- Authentic Solicitor Letterhead -->
+                  <div class="px-8 py-6 bg-navy-deep text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-terracotta">
+                    <div>
+                      <h2 class="font-extrabold text-xl tracking-tight text-white">Ashford &amp; Co. <span class="font-normal text-slate-300">Solicitors LLP</span></h2>
+                      <p class="text-[11px] text-slate-300 mt-0.5">24 Chancery Lane, London WC2A 1PL &bull; Commercial &amp; Contract Law Practice</p>
+                    </div>
+                    <div class="text-left sm:text-right text-[10px] text-slate-300 leading-relaxed">
+                      <p><strong class="text-white">SRA ID:</strong> 648291 &bull; <strong class="text-white">DX:</strong> 104 London</p>
+                      <p><strong class="text-white">Partner:</strong> Sarah Jenkins &bull; s.jenkins@ashfordlaw.co.uk</p>
+                      <p>T: +44 (0)20 7946 0821</p>
+                    </div>
+                  </div>
+
+                  <!-- Stationery Body -->
+                  <div class="p-8 space-y-5 bg-[#FEFEFC]">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] text-slate-600 pb-4 border-b border-borderSubtle">
+                      <div class="space-y-1">
+                        <p><strong class="text-navy-deep">Date:</strong> 23 December 2026</p>
+                        <p><strong class="text-navy-deep">Our Ref:</strong> <span id="letter-our-ref">ASH/2026/CT-0142</span></p>
+                      </div>
+                      <div class="space-y-1 sm:text-right">
+                        <p><strong class="text-navy-deep">Your Ref:</strong> <span id="letter-your-ref">CT-CLIENT-NS01</span></p>
+                        <p><strong class="text-navy-deep">Status:</strong> Privileged &amp; Confidential</p>
+                      </div>
+                    </div>
+
+                    <textarea id="sol-doc-preview" rows="12" class="w-full font-serif text-[13px] text-slate-800 leading-relaxed bg-transparent focus:outline-none resize-y"></textarea>
+
+                    <!-- Signature Block -->
+                    <div class="pt-4 border-t border-borderSubtle/80">
+                      <p class="text-xs text-slate-600 mb-3">Yours faithfully,</p>
+                      <p class="font-serif italic text-xl text-navy-deep">Sarah Jenkins</p>
+                      <p class="text-xs font-bold text-navy-deep mt-1">Sarah Jenkins, Partner (Head of Commercial)</p>
+                      <p class="text-[11px] text-slate-500">Ashford &amp; Co. Solicitors LLP</p>
+                    </div>
+                  </div>
+
+                  <!-- SRA Regulatory Footer -->
+                  <div class="px-8 py-3 bg-cream/80 border-t border-borderSubtle text-[9px] text-slate-500 leading-relaxed">
+                    Ashford &amp; Co. Solicitors LLP is a limited liability partnership registered in England and Wales (No. OC419283). Authorised and regulated by the Solicitors Regulation Authority (SRA ID: 648291). A list of members is available for inspection at 24 Chancery Lane, London WC2A 1PL. Generated securely via Counterterms Partner Panel.
+                  </div>
+                </div>
+              </div>
+
+              <!-- SOLICITOR TAB 5: Solicitor Tools & Time/Billing -->
+              <div id="sol-pane-5" class="sol-pane hidden space-y-5 fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                  <!-- Conflict-of-Interest Check Panel -->
+                  <div class="rounded-2xl border border-borderSubtle bg-white p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between">
+                      <h3 class="font-bold text-sm text-navy-deep"><i class="fa-solid fa-shield-halved text-terracotta mr-2"></i>Conflict-of-Interest Check</h3>
+                      <span id="conflict-status-pill" class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-extrabold border border-amber-200">Pending Log</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Screens counterparty name, parent entity, and opposing directors against Ashford &amp; Co. LLP matter database prior to unlocking full client PDF.</p>
+                    <button onclick="runConflictCheck()" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-deep text-white text-xs font-bold transition-colors">
+                      Run Conflict Check &amp; Log
+                    </button>
+                    <p id="conflict-log-msg" class="hidden text-[11px] text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"></p>
+                  </div>
+
+                  <!-- Time Recording & Fixed-Fee Tracker -->
+                  <div class="rounded-2xl border border-borderSubtle bg-cream/50 p-5 space-y-2.5">
+                    <h3 class="font-bold text-sm text-navy-deep mb-2"><i class="fa-regular fa-clock text-terracotta mr-2"></i>Time Recording &amp; Fixed-Fee Tracker</h3>
+                    <div class="flex justify-between text-xs py-1.5 border-b border-borderSubtle">
+                      <span class="text-slate-600">Standard Firm Hourly Rate</span>
+                      <span class="font-bold text-navy-deep">£360 / hr</span>
+                    </div>
+                    <div class="flex justify-between text-xs py-1.5 border-b border-borderSubtle">
+                      <span class="text-slate-600">AI Pre-Triage Time Saved</span>
+                      <span class="font-bold text-emerald-700">2.4 hrs (£864 value)</span>
+                    </div>
+                    <div class="flex justify-between text-xs py-1.5 border-b border-borderSubtle">
+                      <span class="text-slate-600">Counterterms Partner Discount (15%)</span>
+                      <span id="billing-discount" class="font-bold text-terracotta">-£72.00</span>
+                    </div>
+                    <div class="flex justify-between text-xs py-1.5 border-b border-borderSubtle">
+                      <span class="text-slate-600">Counterterms Referral Fee (Flat)</span>
+                      <span class="font-bold text-navy-deep">£100.00</span>
+                    </div>
+                    <div class="flex justify-between text-sm pt-2">
+                      <span class="font-extrabold text-navy-deep">Net Firm Realisation</span>
+                      <span id="billing-net" class="font-extrabold text-navy">£308.00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Risk & Exposure Matrix -->
+                <div class="rounded-2xl border border-borderSubtle bg-white p-5">
+                  <h3 class="font-bold text-sm text-navy-deep mb-3">Matter Risk &amp; Exposure Matrix</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-xs">
+                    <div class="p-3 rounded-xl bg-terracotta-soft border border-terracotta-border">
+                      <p class="font-extrabold text-terracotta uppercase text-[10px]">Commercial Risk</p>
+                      <p class="font-bold text-navy-deep mt-1">High (Clause 9.1 / 4.2)</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                      <p class="font-extrabold text-amber-700 uppercase text-[10px]">Regulatory / GDPR</p>
+                      <p class="font-bold text-navy-deep mt-1">Medium (Data Relay)</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <p class="font-extrabold text-emerald-700 uppercase text-[10px]">Jurisdiction Clarity</p>
+                      <p class="font-bold text-navy-deep mt-1">Low Risk (E&amp;W Law)</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Direct Client Messaging & Consultation Booking Log -->
+                <div class="rounded-2xl border border-borderSubtle bg-white p-5">
+                  <h3 class="font-bold text-sm text-navy-deep mb-3">Direct Client Messaging &amp; Consultation Log</h3>
+                  <div class="space-y-2 text-xs text-slate-600 mb-3">
+                    <div class="p-3 rounded-xl bg-cream/60 border border-borderSubtle"><strong class="text-navy-deep">Alex (Acme Studio):</strong> "Hi Sarah, we're keen to close the MSA before Q1 kickoff if Net 14 is achievable." <span class="text-[10px] text-slate-400 ml-1">23 Dec, 11:20</span></div>
+                    <div class="p-3 rounded-xl bg-navy/5 border border-navy/10"><strong class="text-navy-deep">Consult Slot Booked:</strong> 30-min Teams walkthrough scheduled for 29 Dec 2026 at 10:00 GMT.</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="sol-client-msg" type="text" placeholder="Reply to client directly..." class="flex-1 rounded-xl border border-borderSubtle px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta" />
+                    <button onclick="sendClientMsg()" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold">Send</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-borderSubtle bg-white mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span><strong class="text-navy-deep">counterterms<span class="text-terracotta">.</span></strong> &bull; counterterms.com &bull; hello@counterterms.com</span>
+      <span>AI output is preliminary informational triage and does not constitute formal legal advice.</span>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-navy-deep text-white text-xs font-bold shadow-xl border border-terracotta/40 flex items-center gap-2 toast-enter">
+    <i class="fa-solid fa-circle-check text-terracotta"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const clientsData = [
+      {
+        id: 'northstar',
+        name: 'Northstar Retail Ltd',
+        meta: 'Retail & E-Commerce • 2 contracts',
+        contracts: [
+          {
+            id: 'c1',
+            title: 'Q1 Brand Retainer & MSA 2026',
+            type: 'Master Services Agreement (UK)',
+            risk: 'HIGH',
+            score: '78/100',
+            status: 'Negotiation',
+            checks: [
+              { label: 'Payment Terms: Net 14 Max', sub: 'Client requested Net 90', pass: false },
+              { label: 'Liability Cap: 1x Total Fee', sub: 'Uncapped indemnity in Cl. 9.1', pass: false },
+              { label: 'IP Transfer: Upon Full Payment', sub: 'Retained until paid in full', pass: true },
+              { label: 'England & Wales Jurisdiction', sub: 'Governing law confirmed', pass: true }
+            ],
+            flags: [
+              { title: 'Clause 4.2 — Net 90 Payment Terms', sev: 'HIGH', desc: 'Net 90 terms create severe cashflow exposure for a monthly retainer.' },
+              { title: 'Clause 9.1 — Uncapped Indemnity', sev: 'HIGH', desc: 'Cap aggregate liability at 1x fees paid in the preceding 12 months.' }
+            ],
+            redlineOld: 'All undisputed invoices shall be payable by Client within ninety (90) days of receipt, with no interest accruing on delayed balances.',
+            redlineNew: 'All undisputed invoices shall be payable by Client within fourteen (14) days of invoice date. Statutory interest applies under the Late Payment of Commercial Debts (Interest) Act 1998.',
+            emails: {
+              polite: 'Hi Sarah,\n\nThanks for sending the MSA over! I noticed Clause 4.2 lists Net 90 (our standard is Net 14) and Clause 9.1 has an uncapped indemnity (we cap at 1x fees). Attached is our tracked-changes .docx.\n\nBest,\nAlex',
+              firm: 'Hi Sarah,\n\nPlease find our redlined MSA attached. We cannot proceed with Net 90 payment terms or uncapped consequential liability. Once confirmed, we will e-sign.\n\nRegards,\nAlex',
+              walkaway: 'Hi Sarah,\n\nUnfortunately Acme Creative Studio Ltd cannot sign agreements with Net 90 terms or uncapped liability. Let us know by Friday if you can accept our redline.\n\nAlex'
+            },
+            renewal: 'Auto-renewal opt-out deadline is 15 March 2027 (30-day prior written notice required).',
+            files: [
+              { name: 'Northstar_MSA_v2_Redline.docx', meta: 'Drafted today • Ready to send', status: 'Pending Review' },
+              { name: 'Northstar_MSA_v1_Client.pdf', meta: 'Uploaded 18 Dec 2026 • 14 pages', status: 'Original' }
+            ],
+            solOrig: '£480.00',
+            solPrice: '£408.00',
+            solBrief: 'England & Wales commercial MSA review (~£48k annual value). Issues flagged: Net 90 terms and uncapped indemnity.'
+          },
+          {
+            id: 'c2',
+            title: 'Campaign Mutual NDA',
+            type: 'Non-Disclosure Agreement (UK)',
+            risk: 'LOW',
+            score: '16/100',
+            status: 'Signed',
+            checks: [
+              { label: 'Mutual Confidentiality', sub: 'Two-way balanced obligations', pass: true },
+              { label: '2-Year Confidentiality Term', sub: 'Expires Dec 2028', pass: true },
+              { label: 'England & Wales Jurisdiction', sub: 'Governing law confirmed', pass: true }
+            ],
+            flags: [
+              { title: 'Standard Mutual Terms', sev: 'LOW', desc: 'No material red flags detected. Aligned with Studio Playbook.' }
+            ],
+            redlineOld: 'Standard mutual confidentiality clauses accepted.',
+            redlineNew: 'No replacement wording required.',
+            emails: {
+              polite: 'Hi Sarah, the Campaign Mutual NDA looks great and is signed. Attached!\n\nBest,\nAlex',
+              firm: 'Executed copy of the Campaign Mutual NDA attached.\n\nRegards,\nAlex',
+              walkaway: 'No walk-away email needed.'
+            },
+            renewal: 'Confidentiality obligation expires on 10 December 2028. No action required.',
+            files: [
+              { name: 'Northstar_Mutual_NDA_SIGNED.pdf', meta: 'Signed 10 Dec 2026 • E-Sign Audit Trail', status: 'Signed' }
+            ],
+            solOrig: '£220.00',
+            solPrice: '£187.00',
+            solBrief: 'Low-risk mutual UK NDA check. No material red flags flagged.'
+          }
+        ]
+      },
+      {
+        id: 'meridian',
+        name: 'Meridian Tech UK',
+        meta: 'SaaS & Product • 1 contract',
+        contracts: [
+          {
+            id: 'c3',
+            title: 'Product UI Design SOW #04',
+            type: 'Statement of Work (UK)',
+            risk: 'MEDIUM',
+            score: '52/100',
+            status: 'In Review',
+            checks: [
+              { label: 'Payment Terms: Net 14 Max', sub: 'Agreed at Net 14', pass: true },
+              { label: 'Liability Cap: 1x Total Fee', sub: 'Capped at £18,000', pass: true },
+              { label: 'Revision Limit Specified', sub: 'Missing cap ("to satisfaction")', pass: false }
+            ],
+            flags: [
+              { title: 'Schedule A — Unlimited Revisions', sev: 'MEDIUM', desc: 'Cap included UI revision rounds at 2 per milestone.' }
+            ],
+            redlineOld: 'Designer shall complete revisions until Client is fully satisfied.',
+            redlineNew: 'Fee includes up to two (2) rounds of consolidated revisions per milestone.',
+            emails: {
+              polite: 'Hi Tom, added a quick clarification capping included UI revisions at 2 rounds per milestone.\n\nBest,\nAlex',
+              firm: 'Hi Tom, we require a defined 2-round revision cap before signing SOW #04.\n\nRegards,\nAlex',
+              walkaway: 'Hi Tom, we cannot take on unlimited revision liability under a fixed-fee SOW.\n\nAlex'
+            },
+            renewal: 'Milestone 1 sign-off due 28 January 2027.',
+            files: [
+              { name: 'Meridian_SOW_04_Draft.pdf', meta: 'Uploaded 19 Dec 2026 • 6 pages', status: 'In Review' }
+            ],
+            solOrig: '£320.00',
+            solPrice: '£272.00',
+            solBrief: 'UK B2B SaaS design Statement of Work review.'
+          }
+        ]
+      },
+      {
+        id: 'oakwood',
+        name: 'Oakwood Properties',
+        meta: 'Property & Commercial • 1 contract',
+        contracts: [
+          {
+            id: 'c4',
+            title: 'Chelmsford Studio Sub-Lease',
+            type: 'Commercial Lease (England & Wales)',
+            risk: 'HIGH',
+            score: '84/100',
+            status: 'Negotiation',
+            checks: [
+              { label: 'Repair Liability (FRI)', sub: 'Full Repairing & Insuring clause', pass: false },
+              { label: 'Break Clause Parity', sub: 'Mutual at Month 18', pass: true },
+              { label: 'Service Charge Cap', sub: 'No annual cap included', pass: false }
+            ],
+            flags: [
+              { title: 'Clause 14.1 — Full Repairing & Insuring (FRI)', sev: 'HIGH', desc: 'Attach a Schedule of Condition to limit pre-existing defect liability.' }
+            ],
+            redlineOld: 'Tenant shall keep the Premises in good and substantial repair throughout the Term.',
+            redlineNew: 'Tenant shall keep the Premises in no worse repair than evidenced by the Schedule of Condition.',
+            emails: {
+              polite: 'Hi Oakwood Team, could we attach a Schedule of Condition to Clause 14.1 before signing?\n\nBest,\nAlex',
+              firm: 'Hi Oakwood Team, we require a Schedule of Condition and a 5% annual service charge cap.\n\nRegards,\nAlex',
+              walkaway: 'Hi Oakwood Team, we cannot accept uncapped FRI liability without a Schedule of Condition.\n\nAlex'
+            },
+            renewal: '3-year lease term; break notice due 18 months post-commencement.',
+            files: [
+              { name: 'Chelmsford_SubLease_Draft.pdf', meta: 'Uploaded 15 Dec 2026 • 28 pages', status: 'Pending Review' }
+            ],
+            solOrig: '£640.00',
+            solPrice: '£544.00',
+            solBrief: '3-year commercial studio sub-lease in Chelmsford, UK.'
+          }
+        ]
+      }
+    ];
+
+    let activeClientId = 'northstar';
+    let activeContractId = 'c1';
+    let activeTone = 'polite';
+    let activeMatterFilter = 'all';
+    let activeMatterId = 'm1';
+    let activeClauseCategory = 'all';
+    let timelineNewestFirst = false;
+
+    const clauseLibrary = [
+      { cat: 'Payment', title: 'Statutory Late Payment & 14-Day Terms', tag: 'Late Payment Act 1998', body: 'All undisputed invoices shall be payable within fourteen (14) days of invoice date. Interest accrues at 8% above Bank of England base rate plus fixed recovery sums.' },
+      { cat: 'Liability', title: 'Mutual Liability Cap (1x Annual Fees)', tag: 'UCTA 1977 Aligned', body: 'Subject to fraud, death, or personal injury caused by negligence, each party’s aggregate liability under this Agreement shall not exceed total fees paid or payable in the preceding 12 months.' },
+      { cat: 'Liability', title: 'Exclusion of Consequential Loss', tag: 'Commercial Standard', body: 'Neither party shall be liable for indirect or consequential loss, loss of profit, or loss of goodwill arising out of or in connection with this Agreement.' },
+      { cat: 'IP & Lease', title: 'IP Assignment Upon Cleared Payment', tag: 'CDPA 1988', body: 'Background IP remains vested in each party. Foreground deliverables assign to Client strictly upon receipt of cleared payment in full.' },
+      { cat: 'IP & Lease', title: 'Schedule of Condition Limitation (FRI)', tag: 'Commercial Lease', body: 'Tenant’s repairing obligations under this Lease are limited to keeping the Premises in no worse repair and condition than evidenced by the attached photographic Schedule of Condition.' }
+    ];
+
+    function navigateTo(view) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-terracotta', 'shadow-sm', 'border', 'border-borderSubtle/60');
+        btn.classList.add('text-slate-600');
+        const dot = btn.querySelector('.nav-dot');
+        if (dot) dot.classList.add('hidden');
+      });
+      const activeBtn = document.getElementById('nav-' + view);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-terracotta', 'shadow-sm', 'border', 'border-borderSubtle/60');
+        activeBtn.classList.remove('text-slate-600');
+        const dot = activeBtn.querySelector('.nav-dot');
+        if (dot) dot.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadSampleContract() {
+      document.getElementById('contract-paste').value =
+        'Clause 4.2 Payment Terms: All undisputed invoices shall be payable by Client within ninety (90) days of receipt, with no interest accruing on delayed balances.\n\nClause 9.1 Indemnity: Contractor shall indemnify Client for all direct, indirect, and consequential losses with no financial cap.\n\nClause 6.4 IP Assignment: All intellectual property transfers upon creation regardless of payment status.';
+      showToast('Northstar MSA sample loaded');
+    }
+
+    function runFreeScan() {
+      const loader = document.getElementById('scanning-loader');
+      const results = document.getElementById('scan-results-section');
+      results.classList.add('hidden');
+      loader.classList.remove('hidden');
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        results.classList.remove('hidden');
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Scan complete — Risk Score 78/100');
+      }, 900);
+    }
+
+    function setBilling(mode) {
+      const mBtn = document.getElementById('bill-monthly');
+      const aBtn = document.getElementById('bill-annual');
+      if (mode === 'annual') {
+        aBtn.classList.add('bg-navy', 'text-white');
+        aBtn.classList.remove('text-slate-600');
+        mBtn.classList.remove('bg-navy', 'text-white');
+        mBtn.classList.add('text-slate-600');
+        document.getElementById('price-starter').textContent = '£72';
+        document.getElementById('period-starter').textContent = '/ yr';
+        document.getElementById('price-pro').textContent = '£171';
+        document.getElementById('period-pro').textContent = '/ yr';
+        document.getElementById('price-studio').textContent = '£719';
+        document.getElementById('period-studio').textContent = '/ yr';
+      } else {
+        mBtn.classList.add('bg-navy', 'text-white');
+        mBtn.classList.remove('text-slate-600');
+        aBtn.classList.remove('bg-navy', 'text-white');
+        aBtn.classList.add('text-slate-600');
+        document.getElementById('price-starter').textContent = '£8';
+        document.getElementById('period-starter').textContent = '/ mo';
+        document.getElementById('price-pro').textContent = '£19';
+        document.getElementById('period-pro').textContent = '/ mo';
+        document.getElementById('price-studio').textContent = '£79.99';
+        document.getElementById('period-studio').textContent = '/ mo';
+      }
+    }
+
+    function renderClients() {
+      const container = document.getElementById('client-folders-list');
+      container.innerHTML = clientsData.map(c => `
+        <button onclick="selectClient('${c.id}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs font-bold transition-all ${c.id === activeClientId ? 'bg-navy text-white border border-terracotta/70 shadow-sm' : 'text-slate-300 hover:bg-white/5 border border-transparent'}">
+          <span class="flex items-center gap-2.5"><i class="fa-regular fa-folder${c.id === activeClientId ? '-open text-terracotta' : ''}"></i>${c.name}</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${c.id === activeClientId ? 'bg-terracotta text-white' : 'bg-white/10 text-slate-300'}">${c.contracts.length}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectClient(clientId) {
+      activeClientId = clientId;
+      const client = clientsData.find(c => c.id === clientId);
+      activeContractId = client.contracts[0].id;
+      document.getElementById('active-client-name').textContent = client.name;
+      document.getElementById('active-client-meta').textContent = client.meta;
+      renderClients();
+      renderContracts();
+      renderWorkspace();
+    }
+
+    function renderContracts() {
+      const client = clientsData.find(c => c.id === activeClientId);
+      const container = document.getElementById('contract-cards-list');
+      container.innerHTML = client.contracts.map(ct => `
+        <button onclick="selectContract('${ct.id}')" class="w-full text-left p-4 rounded-2xl border transition-all ${ct.id === activeContractId ? 'bg-white border-terracotta shadow-sm ring-1 ring-terracotta/20' : 'bg-white border-borderSubtle hover:border-navy/30'}">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded ${ct.risk === 'HIGH' ? 'bg-terracotta-soft text-terracotta' : ct.risk === 'MEDIUM' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-navy'}">${ct.risk} RISK</span>
+            <span class="text-[11px] font-medium text-slate-400">${ct.status}</span>
+          </div>
+          <p class="font-bold text-sm text-navy-deep">${ct.title}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">${ct.type}</p>
+        </button>
+      `).join('');
+    }
+
+    function selectContract(contractId) {
+      activeContractId = contractId;
+      document.getElementById('solicitor-confirmed').classList.add('hidden');
+      renderContracts();
+      renderWorkspace();
+    }
+
+    function getActiveContract() {
+      const client = clientsData.find(c => c.id === activeClientId);
+      return client.contracts.find(ct => ct.id === activeContractId);
+    }
+
+    function renderWorkspace() {
+      const ct = getActiveContract();
+      document.getElementById('ws-title').textContent = ct.title;
+      document.getElementById('ws-type').textContent = ct.type;
+      document.getElementById('ws-score').textContent = ct.score;
+
+      const badge = document.getElementById('ws-risk-badge');
+      badge.textContent = ct.risk + ' RISK';
+      badge.className = `px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase border ${ct.risk === 'HIGH' ? 'bg-terracotta-soft text-terracotta border-terracotta-border' : ct.risk === 'MEDIUM' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-slate-100 text-navy border-slate-200'}`;
+
+      document.getElementById('ws-playbook-grid').innerHTML = ct.checks.map(ch => `
+        <div class="rounded-xl border border-borderSubtle p-3.5 bg-cream/30 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-navy-deep">${ch.label}</p>
+            <p class="text-[11px] text-slate-500">${ch.sub}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${ch.pass ? 'bg-emerald-100 text-emerald-800' : 'bg-terracotta-soft text-terracotta'}">${ch.pass ? 'PASS' : 'FAIL'}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('ws-flagged-clauses').innerHTML = ct.flags.map(f => `
+        <div class="rounded-xl border border-borderSubtle p-4 bg-white">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h4 class="text-xs font-bold text-navy-deep">${f.title}</h4>
+            <span class="px-2 py-0.5 rounded text-[9px] font-extrabold ${f.sev === 'HIGH' ? 'bg-terracotta-soft text-terracotta' : f.sev === 'MEDIUM' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-navy'}">${f.sev}</span>
+          </div>
+          <p class="text-xs text-slate-600">${f.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('ws-redline-old').textContent = ct.redlineOld;
+      document.getElementById('ws-redline-new').textContent = ct.redlineNew;
+      setEmailTone(activeTone);
+
+      document.getElementById('ws-renewal-text').textContent = ct.renewal;
+      document.getElementById('ws-files-list').innerHTML = ct.files.map(f => `
+        <div class="flex items-center justify-between p-4 rounded-2xl border border-borderSubtle bg-white">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-terracotta-soft border border-terracotta-border flex items-center justify-center shrink-0">
+              <i class="fa-regular fa-file-lines text-terracotta text-base"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-navy-deep">${f.name}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${f.meta}</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-terracotta-soft text-terracotta border border-terracotta-border">${f.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('ws-sol-orig').textContent = ct.solOrig;
+      document.getElementById('ws-sol-price').textContent = ct.solPrice;
+      document.getElementById('ws-sol-brief').textContent = ct.solBrief;
+      renderStudioDocument();
+    }
+
+    function renderStudioDocument() {
+      const client = clientsData.find(c => c.id === activeClientId);
+      const ct = getActiveContract();
+      const tpl = document.getElementById('studio-doc-template').value;
+      const refVal = document.getElementById('studio-doc-ref').value || '£4,200.00 / INV-2026-041';
+      const today = '23 December 2026';
+
+      const templates = {
+        'counter-notice': `COUNTER-NOTICE LETTER\nDate: ${today}\nTo: ${client.name}\nRe: ${ct.title} (${ct.type})\n\nDear ${client.name},\n\nWe write further to receipt of the above agreement. Following review against our standard UK commercial playbook, we are unable to accept the draft as currently worded and formally serve this Counter-Notice proposing the following amendments:\n\n1. Original Wording: "${ct.redlineOld}"\n2. Proposed Amendment: "${ct.redlineNew}"\n\nPlease confirm acceptance of these amendments within 5 business days so we may proceed to e-signature.\n\nYours sincerely,\nAcme Creative Studio Ltd`,
+        'payment-chase': `LATE PAYMENT & STATUTORY INTEREST NOTICE\nDate: ${today}\nTo: Accounts Payable, ${client.name}\nRef: ${refVal}\nAgreement: ${ct.title}\n\nDear Sir/Madam,\n\nWe note that the above invoice relating to ${ct.title} remains overdue. Please arrange immediate settlement via bank transfer within 7 days.\n\nNotice is hereby given that under the Late Payment of Commercial Debts (Interest) Act 1998, we reserve the right to claim statutory interest (8% above the Bank of England base rate) plus fixed debt recovery compensation.\n\nRegards,\nAcme Creative Studio Ltd`,
+        'nda-draft': `MUTUAL NON-DISCLOSURE AGREEMENT (ENGLAND & WALES)\nDate: ${today}\nBetween: Acme Creative Studio Ltd AND ${client.name}\n\n1. Purpose: Evaluating and performing work under ${ct.title}.\n2. Mutual Confidentiality: Both parties agree to protect confidential information for a period of two (2) years.\n3. Exclusions: Publicly available information or independently developed material.\n4. Governing Law: England & Wales.\n\nSigned for Acme Creative Studio Ltd: ___________________`,
+        'variation': `CONTRACT VARIATION / ADDENDUM\nDate: ${today}\nParent Agreement: ${ct.title}\nClient: ${client.name}\n\nThe parties agree to vary the Parent Agreement as follows:\n• Amended Clause: ${ct.redlineNew}\n• Reference / Adjustment: ${refVal}\n\nAll other terms of the Parent Agreement remain unchanged and in full force.\n\nSigned on behalf of ${client.name}: ___________________`,
+        'scope-change': `SCOPE CHANGE AGREEMENT\nDate: ${today}\nClient: ${client.name}\nProject / Contract: ${ct.title}\nChange Ref / Fee Impact: ${refVal}\n\nSummary of Requested Change:\nAdditional deliverables outside the original milestone specification shall be billed at agreed day rates and subject to Net 14 payment terms.\n\nAuthorised by ${client.name}: ___________________`
+      };
+
+      document.getElementById('studio-doc-preview').value = templates[tpl];
+    }
+
+    function copyStudioDoc() {
+      const text = document.getElementById('studio-doc-preview').value;
+      navigator.clipboard.writeText(text).then(() => showToast('Document copied to clipboard!'));
+    }
+
+    function setMatterFilter(filter) {
+      activeMatterFilter = filter;
+      document.querySelectorAll('.mf-btn').forEach(btn => {
+        btn.classList.remove('bg-navy', 'text-white', 'border-terracotta/70');
+        btn.classList.add('text-slate-300', 'border-transparent');
+      });
+      const idMap = { 'all': 'mf-all', 'Incoming AI Brief': 'mf-incoming', 'In Review': 'mf-review', 'Completed': 'mf-completed' };
+      const active = document.getElementById(idMap[filter]);
+      if (active) {
+        active.classList.add('bg-navy', 'text-white', 'border-terracotta/70');
+        active.classList.remove('text-slate-300', 'border-transparent');
+      }
+      renderMattersQueue();
+    }
+
+    function renderMattersQueue() {
+      const filtered = activeMatterFilter === 'all' ? solicitorMatters : solicitorMatters.filter(m => m.status === activeMatterFilter);
+      document.getElementById('matter-queue-meta').textContent = `Showing ${filtered.length} matter${filtered.length === 1 ? '' : 's'} • Partner Panel`;
+      const container = document.getElementById('matters-queue-list');
+      container.innerHTML = filtered.map(m => `
+        <button onclick="selectMatter('${m.id}')" class="w-full text-left p-4 rounded-2xl border transition-all ${m.id === activeMatterId ? 'bg-white border-terracotta shadow-sm ring-1 ring-terracotta/20' : 'bg-white border-borderSubtle hover:border-navy/30'}">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded ${m.severity === 'HIGH' ? 'bg-terracotta-soft text-terracotta' : 'bg-amber-50 text-amber-700'}">${m.severity} RISK</span>
+            <span class="text-[10px] font-semibold text-slate-400">${m.status}</span>
+          </div>
+          <p class="font-bold text-xs text-navy-deep leading-snug">${m.title}</p>
+          <div class="flex items-center justify-between mt-2 pt-2 border-t border-borderSubtle/60 text-[10px]">
+            <span class="text-slate-500">${m.type}</span>
+            <span class="font-extrabold text-navy">${m.ref.split('/').pop()}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectMatter(id) {
+      activeMatterId = id;
+      document.getElementById('conflict-log-msg').classList.add('hidden');
+      document.getElementById('conflict-status-pill').textContent = 'Pending Log';
+      document.getElementById('conflict-status-pill').className = 'px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-extrabold border border-amber-200';
+      renderMattersQueue();
+      renderSolicitorWorkspace();
+    }
+
+    function getActiveMatter() {
+      return solicitorMatters.find(m => m.id === activeMatterId) || solicitorMatters[0];
+    }
+
+    function renderSolicitorWorkspace() {
+      const m = getActiveMatter();
+      document.getElementById('sol-matter-title').textContent = m.title;
+      document.getElementById('sol-matter-ref').textContent = `Ref: ${m.ref} • ${m.type}`;
+      document.getElementById('sol-risk-score').textContent = m.severity === 'HIGH' ? '78/100' : '52/100';
+      const badge = document.getElementById('sol-severity-badge');
+      badge.textContent = m.severity + ' RISK';
+      badge.className = `px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase border ${m.severity === 'HIGH' ? 'bg-terracotta-soft text-terracotta border-terracotta-border' : 'bg-amber-50 text-amber-700 border-amber-200'}`;
+
+      document.getElementById('sol-synopsis-text').textContent = m.synopsis;
+      document.getElementById('sol-exposure').textContent = m.exposure;
+      document.getElementById('sol-time-saved').textContent = m.timeSaved;
+      document.getElementById('sol-sla').textContent = m.sla;
+
+      document.getElementById('sol-redflags').innerHTML = m.redflags.map(f => `
+        <div class="rounded-xl border border-borderSubtle p-3.5 bg-white">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-navy-deep">${f.title}</span>
+            <span class="px-2 py-0.5 rounded text-[9px] font-extrabold ${f.sev === 'HIGH' ? 'bg-terracotta-soft text-terracotta' : 'bg-amber-50 text-amber-700'}">${f.sev}</span>
+          </div>
+          <p class="text-[11px] text-slate-600">${f.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('sol-checklist').innerHTML = m.checklist.map(item => `
+        <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+          <input type="checkbox" class="mt-0.5 accent-terracotta" />
+          <span>${item}</span>
+        </label>
+      `).join('');
+
+      renderSolicitorTimeline();
+      renderSolicitorStatutes();
+      renderClauseLibrary();
+
+      document.getElementById('letter-our-ref').textContent = m.ref;
+      document.getElementById('letter-your-ref').textContent = m.clientRef;
+      renderSolicitorLetter();
+    }
+
+    function toggleTimelineSort() {
+      timelineNewestFirst = !timelineNewestFirst;
+      document.getElementById('timeline-sort-btn').innerHTML = `<i class="fa-solid fa-arrow-down-short-wide mr-1"></i>${timelineNewestFirst ? 'Oldest First' : 'Newest First'}`;
+      renderSolicitorTimeline();
+    }
+
+    function renderSolicitorTimeline() {
+      const m = getActiveMatter();
+      const actor = document.getElementById('timeline-actor-filter').value;
+      let items = actor === 'all' ? [...m.timeline] : m.timeline.filter(t => t.actor === actor);
+      if (timelineNewestFirst) items.reverse();
+      document.getElementById('sol-timeline').innerHTML = items.map(t => `
+        <div class="relative">
+          <span class="w-3 h-3 rounded-full bg-terracotta border-2 border-white shadow absolute -left-[31px] top-1"></span>
+          <div class="flex flex-wrap items-center gap-2 mb-0.5">
+            <span class="text-[11px] font-bold text-navy-deep">${t.time}</span>
+            <span class="px-2 py-0.5 rounded bg-cream border border-borderSubtle text-[9px] font-extrabold uppercase text-navy">${t.actor}</span>
+          </div>
+          <p class="text-xs text-slate-600">${t.event}</p>
+        </div>
+      `).join('');
+    }
+
+    function focusStatuteSearch() {
+      setTimeout(() => document.getElementById('statute-search-input')?.focus(), 80);
+    }
+
+    function renderSolicitorStatutes() {
+      const m = getActiveMatter();
+      const q = (document.getElementById('statute-search-input')?.value || '').toLowerCase().trim();
+      const matches = m.statutes.filter(s => !q || s.title.toLowerCase().includes(q) || s.ref.toLowerCase().includes(q) || s.note.toLowerCase().includes(q));
+      document.getElementById('sol-statutes').innerHTML = matches.length ? matches.map(s => {
+        const realIdx = m.statutes.indexOf(s);
+        return `
+          <div class="rounded-2xl border border-borderSubtle bg-cream/30 p-4 flex flex-col justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta mb-1">${s.ref}</p>
+              <h4 class="font-bold text-xs text-navy-deep mb-1.5">${s.title}</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">${s.note}</p>
+            </div>
+            <button onclick="insertStatute(${realIdx})" class="self-start px-3 py-1.5 rounded-lg bg-white hover:bg-navy hover:text-white border border-borderSubtle text-navy text-[11px] font-bold transition-colors">
+              <i class="fa-solid fa-plus mr-1"></i> Insert into Advice Note
+            </button>
+          </div>
+        `;
+      }).join('') : `<p class="text-xs text-slate-500 col-span-2">No matching UK authorities for "${q}".</p>`;
+    }
+
+    function setClauseCategory(cat) {
+      activeClauseCategory = cat;
+      document.querySelectorAll('.cc-btn').forEach(b => {
+        b.classList.remove('bg-navy', 'text-white');
+        b.classList.add('text-slate-600');
+      });
+      const active = document.getElementById('cc-' + cat);
+      if (active) {
+        active.classList.add('bg-navy', 'text-white');
+        active.classList.remove('text-slate-600');
+      }
+      renderClauseLibrary();
+    }
+
+    function renderClauseLibrary() {
+      const list = activeClauseCategory === 'all' ? clauseLibrary : clauseLibrary.filter(c => c.cat === activeClauseCategory);
+      document.getElementById('sol-clause-library').innerHTML = list.map((c, i) => `
+        <div class="rounded-2xl border border-borderSubtle bg-white p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-cream border border-borderSubtle text-[9px] font-extrabold uppercase text-navy mr-2">${c.cat}</span>
+              <span class="text-xs font-bold text-navy-deep">${c.title}</span>
+              <span class="text-[10px] text-terracotta font-semibold ml-2">${c.tag}</span>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="copyClause(${i})" class="px-2.5 py-1 rounded-lg bg-cream hover:bg-slate-200 text-navy text-[11px] font-bold"><i class="fa-regular fa-copy mr-1"></i>Copy</button>
+              <button onclick="insertClauseIntoAdvice(${i})" class="px-2.5 py-1 rounded-lg bg-terracotta hover:bg-terracotta-hover text-white text-[11px] font-bold">Insert into Advice Note</button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed bg-cream/40 p-3 rounded-xl border border-borderSubtle/60">${c.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function copyClause(i) {
+      navigator.clipboard.writeText(clauseLibrary[i].body).then(() => showToast('Fallback clause copied'));
+    }
+
+    function insertClauseIntoAdvice(i) {
+      const c = clauseLibrary[i];
+      setSolicitorTab(6);
+      document.getElementById('sol-doc-template').value = 'advice-note';
+      renderSolicitorLetter();
+      const box = document.getElementById('sol-doc-preview');
+      box.value += `\n\nRECOMMENDED FALLBACK CLAUSE — ${c.title} (${c.tag}):\n${c.body}`;
+      showToast(`Inserted "${c.title}" into Advice Note`);
+    }
+
+    function insertStatute(idx) {
+      const m = getActiveMatter();
+      const s = m.statutes[idx];
+      setSolicitorTab(6);
+      document.getElementById('sol-doc-template').value = 'advice-note';
+      renderSolicitorLetter();
+      const box = document.getElementById('sol-doc-preview');
+      box.value += `\n\nRELEVANT STATUTORY AUTHORITY — ${s.title} (${s.ref}):\n${s.note}`;
+      showToast(`Inserted "${s.title}" into Advice Note`);
+    }
+
+    function renderSolicitorLetter() {
+      const m = getActiveMatter();
+      const tpl = document.getElementById('sol-doc-template').value;
+      const letters = {
+        'advice-note': `FORMAL ADVICE NOTE — ${m.title.toUpperCase()}\n\nDear Client,\n\nThank you for instructing Ashford & Co. Solicitors LLP via the Counterterms Partner Panel regarding ${m.title} (${m.type}).\n\n1. Executive Summary\n${m.synopsis}\n\n2. Recommended Amendments\nWe recommend issuing tracked-changes amendments prior to execution to cap aggregate liability and align payment remedies with England & Wales statutory defaults.`,
+        'lba': `LETTER BEFORE ACTION (PRE-ACTION PROTOCOL)\n\nDear Sirs,\n\nWe act for our client in relation to ${m.title}. Please treat this letter as formal notice under the Practice Direction on Pre-Action Conduct.\n\nUnless the outstanding commercial breach is remedied within 14 days of the date of this letter, we have instructions to advise our client on issuing formal proceedings without further notice.`,
+        'cover-letter': `WITHOUT PREJUDICE SAVE AS TO COSTS\n\nDear Counsel / Counterparty,\n\nWe represent Acme Creative Studio Ltd in connection with ${m.title}. Please find enclosed our client's proposed redline amendments addressing risk allocation and payment terms.\n\nPlease revert with your confirmation or markup within 5 business days.`,
+        'ccl': `CLIENT CARE & ENGAGEMENT LETTER (CCL)\n\nDear Client,\n\nWe confirm that our conflict check against ${m.client} is clear and we are pleased to act for you on this matter under our agreed panel engagement terms.\n\nLead Partner: Sarah Jenkins (SRA ID: 648291).`,
+        'undertaking': `SOLICITOR UNDERTAKING CONFIRMATION\n\nDear Sir/Madam,\n\nSubject to receipt of cleared funds and executed counterpart documentation, Ashford & Co. Solicitors LLP undertakes to hold the completion documents to your order and register the instrument in accordance with SRA Standards and Regulations.`
+      };
+      document.getElementById('sol-doc-preview').value = letters[tpl];
+    }
+
+    function copySolicitorDoc() {
+      const text = document.getElementById('sol-doc-preview').value;
+      navigator.clipboard.writeText(text).then(() => showToast('Formal letter copied to clipboard!'));
+    }
+
+    function setSolicitorTab(num) {
+      document.querySelectorAll('.sol-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById('sol-pane-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.sol-tab').forEach(t => {
+        t.classList.remove('border-terracotta-border', 'bg-white', 'text-navy-deep', 'shadow-sm');
+        t.classList.add('border-transparent', 'text-slate-600');
+      });
+      const active = document.getElementById('sol-tab-' + num);
+      if (active) {
+        active.classList.add('border-terracotta-border', 'bg-white', 'text-navy-deep', 'shadow-sm');
+        active.classList.remove('border-transparent', 'text-slate-600');
+      }
+    }
+
+    function openConflictDrawer() {
+      document.getElementById('drawer-counterparty').value = getActiveMatter().client;
+      document.getElementById('conflict-drawer').classList.remove('hidden');
+    }
+
+    function closeConflictDrawer() {
+      document.getElementById('conflict-drawer').classList.add('hidden');
+    }
+
+    function runConflictCheck() {
+      const m = getActiveMatter();
+      const pill = document.getElementById('conflict-status-pill');
+      pill.textContent = 'CLEARED';
+      pill.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold border border-emerald-200';
+      document.getElementById('sidebar-matter-status').textContent = 'SRA Clear';
+      const msg = document.getElementById('conflict-log-msg');
+      msg.classList.remove('hidden');
+      msg.textContent = `Conflict check cleared for "${m.client}" — logged by Sarah Jenkins.`;
+      showToast('Conflict check cleared & logged to audit trail');
+    }
+
+    function saveAttendanceNote() {
+      const type = document.getElementById('fn-type').value;
+      const units = document.getElementById('fn-units').value || '1';
+      const body = document.getElementById('fn-body').value.trim() || 'Attendance recorded with no additional notes.';
+      const log = document.getElementById('fn-log-list');
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded-xl bg-white border border-borderSubtle';
+      card.innerHTML = `<p class="font-bold text-navy-deep">${type}</p><p class="text-[11px] text-slate-600 mt-0.5">${body}</p><p class="text-[10px] font-bold text-terracotta mt-1">${units} units (${Number(units) * 6} mins) &bull; S. Jenkins</p>`;
+      log.prepend(card);
+      document.getElementById('fn-body').value = '';
+      showToast('Attendance note saved to firm matter file');
+    }
+
+    function setWorkspaceTab(num) {
+      document.querySelectorAll('.ws-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById('ws-pane-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.ws-tab').forEach(t => {
+        t.classList.remove('border-terracotta-border', 'bg-white', 'text-navy-deep', 'shadow-sm');
+        t.classList.add('border-transparent', 'text-slate-600');
+      });
+      const active = document.getElementById('ws-tab-' + num);
+      active.classList.add('border-terracotta-border', 'bg-white', 'text-navy-deep', 'shadow-sm');
+      active.classList.remove('border-transparent', 'text-slate-600');
+    }
+
+    function setEmailTone(tone) {
+      activeTone = tone;
+      const ct = getActiveContract();
+      document.getElementById('ws-email-body').textContent = ct.emails[tone];
+
+      document.querySelectorAll('.tone-btn').forEach(btn => {
+        btn.classList.remove('bg-terracotta', 'text-white');
+        btn.classList.add('text-slate-600');
+      });
+      const active = document.getElementById('tone-' + tone);
+      active.classList.add('bg-terracotta', 'text-white');
+      active.classList.remove('text-slate-600');
+    }
+
+    function copyEmail() {
+      const text = document.getElementById('ws-email-body').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Counter-email copied to clipboard!');
+      }).catch(() => {
+        showToast('Email ready — please copy manually');
+      });
+    }
+
+    function requestSolicitor() {
+      if (!document.getElementById('gdpr-consent').checked) {
+        showToast('Please tick the UK GDPR consent checkbox first.');
+        return;
+      }
+      document.getElementById('solicitor-confirmed').classList.remove('hidden');
+      showToast('Solicitor review requested');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderClients();
+      renderContracts();
+      renderWorkspace();
+      renderMattersQueue();
+      renderSolicitorWorkspace();
+    });
+  </script>
+</body>
+</html>
